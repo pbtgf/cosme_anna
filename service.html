@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Услуга — Анна Васильева</title>
+<!-- Фавикон -->
+  <link rel="icon" type="image/png" href="images/logo2.png" />
+  <style>
+    /* Базовые стили */
+    :root {
+      --white: #ffffff; --cream: #faf8f4; --light-gray: #f2f1ee; --gray: #d9d6d0;
+      --text: #3a3733; --text-soft: #6f6a63; --gold: #c9a86a; --gold-deep: #b08d4f;
+      --gold-light: #e8d9b8; --shadow: 0 18px 50px rgba(160, 140, 100, 0.12);
+      --radius: 22px; --font: "Georgia", "Times New Roman", serif;
+      --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); color: var(--text); background: var(--white); line-height: 1.65; overflow-x: hidden; }
+    h1, h2, h3 { font-family: var(--font); font-weight: 400; letter-spacing: 0.2px; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1140px, 90%); margin: 0 auto; }
+
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Шапка */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(201, 168, 106, 0.18); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 20px; }
+    .logo { font-family: var(--font); font-size: 1.45rem; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; background: linear-gradient(135deg, #fff, var(--cream)); animation: floatSoft 6s ease-in-out infinite; overflow: hidden; }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .logo span { color: var(--gold-deep); }
+    .nav-right { display: flex; align-items: center; gap: 32px; margin-left: auto; }
+    .nav-links { display: flex; gap: 28px; list-style: none; font-size: 0.92rem; color: var(--text-soft); align-items: center; }
+    .nav-links > li > a { position: relative; padding-bottom: 4px; transition: color 0.3s ease; }
+    .nav-links > li > a:hover { color: var(--gold-deep); }
+    
+    .nav-dropdown { position: relative; list-style: none; }
+    .nav-dropdown-toggle { background: none; border: none; color: var(--text-soft); font-family: var(--font-sans); font-size: 0.92rem; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .nav-dropdown-toggle:hover { color: var(--gold-deep); }
+    .nav-dropdown-toggle .chev { width: 10px; height: 10px; transition: transform 0.35s ease; }
+    .nav-dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); min-width: 190px; list-style: none; background: rgba(255, 255, 255, 0.98); border: 1px solid rgba(201, 168, 106, 0.28); border-radius: 16px; padding: 10px; box-shadow: 0 22px 50px rgba(160, 140, 100, 0.16); opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 120; }
+    .nav-dropdown:hover .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(10px); }
+    .nav-dropdown-menu a { display: block; padding: 11px 16px; border-radius: 10px; font-size: 0.9rem; color: var(--text-soft); transition: all 0.3s ease; }
+    .nav-dropdown-menu a:hover { background: var(--cream); color: var(--gold-deep); padding-left: 20px; }
+
+    .nav-cta { padding: 11px 24px; border-radius: 40px; background: linear-gradient(120deg, var(--gold), var(--gold-deep)); color: #fff; font-size: 0.88rem; letter-spacing: 0.4px; box-shadow: 0 8px 22px rgba(176, 141, 79, 0.28); transition: transform 0.35s ease; }
+    .nav-cta:hover { transform: translateY(-2px); }
+
+    /* Контент страницы */
+    .page-hero { padding: 160px 0 60px; background: linear-gradient(180deg, #ffffff 0%, #fdfbf8 100%); text-align: center; }
+    .page-hero h1 { font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 16px; color: var(--text); }
+    .page-hero p { color: var(--text-soft); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+    
+    .content-section { padding: 60px 0 100px; background: linear-gradient(180deg, #f8f5ef 0%, #f0ebe1 100%); min-height: 50vh; }
+    
+    /* Сетка для карточек услуг */
+    .services-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+      align-items: start;
+    }
+
+    .service-item {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid rgba(201,168,106,0.2);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: fadeIn 0.6s ease both;
+      position: relative;
+    }
+    
+    .service-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px rgba(160,140,100,0.18);
+    }
+
+    /* Фото карточки */
+    .service-item-img {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--cream), var(--light-gray));
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: var(--gold-deep);
+      font-family: var(--font);
+      font-size: 2rem;
+      border-radius: var(--radius) var(--radius) 0 0;
+      overflow: hidden;
+    }
+    .service-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0; left: 0;
+      transition: transform 0.6s ease;
+    }
+    .service-item:hover .service-item-img img {
+      transform: scale(1.05);
+    }
+
+    .service-item-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      background: #fff;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+    
+    .service-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    /* Кнопка "Читать полностью" */
+    .service-desc-toggle {
+      background: none;
+      border: none;
+      color: var(--gold-deep);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s ease;
+    }
+    .service-desc-toggle:hover { color: var(--gold); }
+    
+    /* Маленькая аккуратная стрелочка */
+    .chev-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    /* Низ карточки: цена и кнопка */
+    .service-item-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(201, 168, 106, 0.15);
+      background: #fff;
+    }
+    .service-price {
+      font-family: var(--font);
+      font-size: 1.15rem;
+      color: var(--gold-deep);
+      font-weight: bold;
+    }
+    
+    .btn-book {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      background: linear-gradient(120deg, var(--gold), var(--gold-deep));
+      color: #fff;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba(176, 141, 79, 0.25);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-book:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(176, 141, 79, 0.35);
+    }
+
+    /* === МОДАЛЬНОЕ ОКНО ДЛЯ ТЕКСТА === */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(58, 55, 51, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 40px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      transform: translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-title {
+      font-family: var(--font);
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding-right: 30px;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      padding-right: 15px;
+      margin-bottom: 24px;
+    }
+    
+    .modal-body::-webkit-scrollbar { width: 6px; }
+    .modal-body::-webkit-scrollbar-track { background: var(--cream); border-radius: 3px; }
+    .modal-body::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 3px; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(201, 168, 106, 0.2);
+      margin-top: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.3s ease;
+    }
+    .modal-close:hover { color: var(--gold-deep); }
+
+    /* === СТИЛИ ДЛЯ СЕРТИФИКАТА === */
+    .certificate-wrapper {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 50px;
+      border: 1px solid rgba(201,168,106,0.2);
+      box-shadow: var(--shadow);
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      animation: fadeIn 0.8s ease both;
+    }
+    
+    .certificate-text {
+      text-align: left;
+    }
+
+    .certificate-text h3 {
+      text-align: left;
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .certificate-photo-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(160, 140, 100, 0.2);
+      border: 1px solid rgba(201, 168, 106, 0.4);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--cream);
+    }
+
+    .certificate-photo-wrapper:hover {
+      transform: translateY(-5px) rotate(1deg);
+    }
+
+    .certificate-photo-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    
+    .certificate-photo-wrapper::after {
+      content: "✦";
+      position: absolute;
+      top: 20px; right: 20px;
+      color: var(--gold);
+      font-size: 1.5rem;
+      text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    /* Заглушка для других страниц */
+    .fallback-content { background: #fff; border-radius: var(--radius); padding: 50px; border: 1px solid rgba(201,168,106,0.2); box-shadow: var(--shadow); max-width: 800px; margin: 0 auto; text-align: center; }
+    .fallback-content p { color: var(--text-soft); font-size: 1rem; margin-bottom: 20px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 40px; font-size: 0.95rem; cursor: pointer; transition: all 0.4s ease; text-decoration: none; border: none; font-family: var(--font-sans); }
+    .btn-gold { background: linear-gradient(120deg, var(--gold), var(--gold-deep)); color: #fff; box-shadow: 0 10px 25px rgba(176, 141, 79, 0.3); }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(176, 141, 79, 0.4); }
+
+    footer { padding: 40px 0; background: #ded3bf; text-align: center; font-size: 0.85rem; color: var(--text-soft); }
+
+    /* ===== Кнопка «наверх» ===== */
+    .to-top {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 900;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 106, 0.5);
+      background: linear-gradient(135deg, #ffffff 0%, #f7f1e5 100%);
+      color: var(--gold-deep);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(160, 140, 100, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px) scale(0.9);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.4s ease, box-shadow 0.35s ease, background 0.35s ease;
+    }
+    .to-top svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.35s ease;
+    }
+    .to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    .to-top:hover {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: #fff;
+      box-shadow: 0 16px 36px rgba(176, 141, 79, 0.4);
+      transform: translateY(-4px) scale(1.04);
+    }
+    .to-top:hover svg { transform: translateY(-2px); }
+    .to-top:focus-visible {
+      outline: 2px solid var(--gold-deep);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 980px) {
+      .certificate-wrapper {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .page-hero { padding: 140px 0 40px; }
+      .services-list-grid { grid-template-columns: 1fr; }
+      .modal-content { padding: 24px; }
+      .modal-footer { flex-direction: column; gap: 16px; align-items: stretch; }
+      .modal-footer .btn-book { text-align: center; }
+      .to-top { right: 18px; bottom: 18px; width: 46px; height: 46px; }
+      .to-top svg { width: 18px; height: 18px; }
+      .certificate-wrapper { padding: 20px; gap: 20px; }
+      .certificate-text h3 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><img src="images/logo.png" alt="Логотип" /></div>
+        Анна <span>Васильева</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html#services">Услуги</a></li>
+          <li><a href="index.html#contacts">Контакты</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle">Ещё <svg class="chev" viewBox="0 0 12 8" fill="none" stroke="currentColor"><path d="M1 1.5l5 5 5-5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="promo.html">Акции</a></li>
+              <li><a href="works.html">Мои работы</a></li>
+              <li><a href="education.html">Обучение</a></li>
+            </ul>
+          </li>
+        </ul>
+        <a href="index.html#contacts" class="nav-cta">Бесплатная консультация</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 id="pageTitle">Название услуги</h1>
+      <p id="pageSubtitle">Подробнее о процедуре</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div id="pageContent">
+        <!-- Сюда динамически подгружается контент через JS -->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © Анна Васильева — Косметолог-эстетист · Тверь
+    </div>
+  </footer>
+
+  <!-- Кнопка «Наверх» -->
+  <button class="to-top" id="toTop" aria-label="Вернуться наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Модальное окно (изначально скрыто) -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <div class="service-price" id="modalPrice"></div>
+        <a href="https://vk.me/cosme_anna" target="_blank" rel="noopener" class="btn-book">Записаться</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==== БАЗА ДАННЫХ УСЛУГ ====
+
+    // 1. Пилинги
+    const peelingServices = [
+      { 
+        title: 'SMART Пилинги', 
+        price: 'от 4 000 ₽', 
+        img: 'images/piling/smart.jpg',
+        desc: 'Косметические препараты, сочетающие компоненты мягкого поверхностного пилинга и средства для биоревитализации кожи. <br><br><strong>Механизм действия:</strong><br>• <em>Мягкий химический пилинг</em> — выравнивает ороговевшие клетки, стимулируя обновление. Устраняет неровности, мелкие морщины, гиперпигментацию и постакне.<br>• <em>Биоревитализация</em> — насыщение тканей гиалуроновой кислотой, витаминами, минералами и пептидами. Усиливает увлажнение, повышает эластичность и стимулирует синтез коллагена.<br><br><strong>Показания:</strong> возрастные изменения, гиперпигментация, постакне и рубцы, неровности текстуры, тусклый цвет, обезвоженность, повышенная чувствительность. <br><br><strong>Курс:</strong> 4–6 процедур с интервалом 1–2 недели. После процедуры 1-2 недели обязательно пользоваться SPF, исключить сауну/баню/бассейн на 3 дня.' 
+      },
+      { 
+        title: 'Пилинг Ретиноловый', 
+        price: 'от 5 000 ₽', 
+        img: 'images/piling/piling.jpg',
+        desc: 'Самая востребованная anti-age и анти-акне процедура на основе производных витамина А (ретинола). Действует мягко, проникает в верхние слои и стимулирует обновление клеток. <br><br><strong>Эффекты:</strong> запускает выработку коллагена и эластина, повышает упругость, разглаживает мелкие морщинки, выравнивает рельеф и тон, уменьшает пигментацию и постакне, обладает мощным противовоспалительным действием.<br><br><strong>Кому подойдет:</strong> возрастная кожа, пигментация, постакне, расширенные поры, тусклый цвет, фотостарение.<br><br><strong>Важно:</strong> Восстановительного периода нет! Используются только пилинги последнего поколения: обновление без шелушения. После пилинга используем SPF 50, исключить баню/сауну/бассейн на 3 дня. Сезон: осень-зима.' 
+      },
+      { 
+        title: 'Пилинг Азелаиновый', 
+        price: 'от 2 600 ₽', 
+        img: 'images/piling/piling.jpg',
+        desc: 'Поверхностная процедура на основе азелаиновой кислоты. Обладает выраженными противовоспалительными, себорегулирующими, осветляющими и антикуперозными свойствами. <br><br><strong>Особенности:</strong> Действует мягко, не повреждая защитный барьер. Подавляет рост бактерий, вызывает мягкое отшелушивание (или полное его отсутствие) и выравнивает тон. Эффект заметен уже после первой процедуры.<br><br><strong>Показания:</strong> акне и постакне, гиперпигментация, купероз и розацеа, тусклый цвет, жирная кожа. Также используется как подготовка к глубокой чистке или шлифовке.<br><br><strong>Курс:</strong> 4–10 процедур с интервалом 10-14 дней. После процедуры важно использовать увлажняющий крем, SPF 50, отказаться от агрессивных средств и воздержаться от сауны/бани на 3-5 дней. Не трогать кожу 24-48 часов.' 
+      },
+      { 
+        title: 'Пилинг Джесснера', 
+        price: 'от 2 600 ₽', 
+        img: 'images/piling/piling.jpg',
+        desc: 'Комбинированный химический пилинг (молочная, салициловая кислоты и резорцин). Вызывает контролируемое повреждение рогового слоя, активизирует обновление клеток, улучшает структуру и тон. <br><br><strong>Действие:</strong> Молочная кислота — мягкое отшелушивание и увлажнение. Салициловая — антисептик, очищает поры, снижает жирность. Резорцин — усиливает действие кислот.<br><br><strong>Показания:</strong> акне легкой и средней степени, комедоны, постакне, пигментные пятна, расширенные поры, жирная себорея, неровный рельеф, поверхностные морщины.<br><br><strong>Курс:</strong> 3–6 процедур с интервалом 2–4 недели. Восстановление занимает 5–10 дней (возможно шелушение). <em>Корочки не отрывать!</em> Обязательно использовать SPF и увлажняющие средства.' 
+      },
+      { 
+        title: 'Пилинг Увлажняющий', 
+        price: 'от 2 600 ₽', 
+        img: 'images/piling/piling.jpg',
+        desc: 'Процедура, направленная на улучшение состояния кожи, увлажнение и мягкое отшелушивание с помощью специальных составов (молочная, лактобионовая, аргининовая, янтарная кислоты).<br><br><strong>Особенности:</strong> Стимулирует синтез натуральных увлажняющих факторов, улучшает барьерные функции, снижает чувствительность. Крупные молекулы кислот минимизируют проникновение в глубокие слои, снижая риск раздражения.<br><br><strong>Показания:</strong> сухая кожа, склонность к шелушению, поврежденная и чувствительная кожа (в т.ч. при розацеа), тусклый цвет лица.<br><br><strong>Курс:</strong> 4–10 процедур с интервалом 10-14 дней. После — увлажняющий крем, SPF 50, отказ от агрессивной косметики и сауны на 3-5 дней.' 
+      },
+      { 
+        title: 'Пилинг Феруловый', 
+        price: 'от 2 600 ₽', 
+        img: 'images/piling/piling.jpg',
+        desc: 'Поверхностный пилинг для удаления ороговевшего слоя, омоложения и защиты от свободных радикалов и солнечной активности. Показан в любое время года, особенно с апреля по октябрь.<br><br><strong>Действие:</strong> Основной компонент — феруловая кислота (антиоксидант, антибактериальное, очищающее и осветляющее действие). Может включать фруктовые кислоты и экстракты.<br><br><strong>Показания:</strong> фото- и хроностарение, профилактика и коррекция гиперпигментации, тусклый цвет, сухая кожа, кожа курильщика, подготовка к солнцу.<br><br><strong>Курс:</strong> 4–10 процедур с интервалом 10-14 дней. Также проводится за 21 день до активной инсоляции и через 2 недели после. После — SPF 50, исключить сауну на 3-5 дней, не трогать кожу 24-48 часов.' 
+      },
+      { 
+        title: 'Пилинг Салициловый', 
+        price: 'от 2 600 ₽', 
+        img: 'images/piling/piling.jpg',
+        desc: 'Химическое воздействие на кожу препаратом на основе салициловой кислоты, обладающей противовоспалительными и антисептическими свойствами.<br><br><strong>Эффекты:</strong> Отшелушивание и омоложение, размягчение и растворение чёрных точек, сужение пор, уменьшение воспалений и секреции сальных желёз. Выравнивание текстуры, активация выработки коллагена и эластина.<br><br><strong>Показания:</strong> жирная кожа с расширенными порами, комедоны, прыщи, акне, постакне, пигментные пятна, морщины, потеря тонуса, ороговение на локтях и коленях.<br><br><strong>Курс:</strong> 4–10 процедур с интервалом 14-21 день. После — увлажняющий крем, SPF 50, отказ от агрессивных средств и сауны на 3-5 дней. Не трогать обработанную кожу 24-48 часов.' 
+      },
+      { 
+        title: 'Пилинг Миндальный', 
+        price: 'от 2 600 ₽', 
+        img: 'images/piling/piling.jpg',
+        desc: 'Профессиональная процедура очищения и обновления кожи на основе миндальной (феноксигликолевой) кислоты. Молекулы крупные, не проникают глубоко, поэтому средство не вызывает ожогов и гиперпигментации.<br><br><strong>Эффекты:</strong> Антисептический и кератолитический (отшелушивающий) эффект.<br><br><strong>Показания:</strong> акне, мелкие морщины, дряблость, расширенные поры, сухая кожа, неровный рельеф и тон, поверхностная гиперпигментация, открытые комедоны, постакне. <em>Важно: не борется с глубокими морщинами и птозом после 45-50 лет.</em><br><br><strong>Курс:</strong> 8–10 сеансов с интервалом 7-10 дней. В течение 2-5 дней использовать мягкие средства, избегать тонального крема. Неделю — без бань и бассейнов. Обязательно SPF>40.' 
+      }
+    ];
+    
+    // 2. Технологичная косметология
+    const technologyServices = [
+      { 
+        title: 'Комбинированная чистка лица', 
+        price: 'от 2 900 ₽', 
+        img: 'images/tech/combo.jpg',
+        desc: 'Программа ухода с комбинированной чисткой лица — процедура, которая сочетает механическое и аппаратное воздействие. Проблемные участки обрабатываются вручную, а оставшаяся часть лица — с помощью ультразвука. Процедура дополняется мягкими отшелушивающими средствами, лечебными масками, а при необходимости — массажем и тд.<br><br><strong>Рекомендована:</strong> чёрные точки, расширенные поры, сальные пробки; акне, комедоны, единичные воспалительные элементы; тусклый цвет лица; неровный рельеф, шелушения; постакне, пигментные пятна, следы от воспалений; повышенная жирность в Т-зоне, себорейный блеск; снижение упругости и тонуса кожи.<br><br><strong>Этапы:</strong> Подготовительный (очищение, отшелушивание, гидрирование). Ультразвуковая чистка. Ручное удаление глубоких загрязнений. Нанесение успокаивающей маски, сыворотки и крема.<br><br><strong>Длительность:</strong> ~90 мин. После процедуры 5-7 дней использовать мягкие средства, SPF 30-50, избегать декоративной косметики, скрабов и бань.' 
+      },
+      { 
+        title: 'Шелковая кожа', 
+        price: 'от 3 000 ₽', 
+        img: 'images/tech/silk.jpg',
+        desc: 'Шелковая кожа (алмазный пилинг, микродермабразия) — процедура очищения кожи с использованием насадок с алмазным напылением. Цель — удалить омертвевшие клетки, улучшить текстуру и стимулировать обновление. Улучшается кровообращение, активируются фибробласты, стимулируется выработка коллагена и эластина.<br><br><strong>Показания:</strong> возрастные изменения и фотостарение; гиперпигментация и нарушения тона; проблемная кожа и постакне (комедоны, милиумы, расширенные поры, жирность); несовершенства рельефа (рубцы, шрамы, растяжки); тусклость и грубая текстура.<br><br><strong>Этапы:</strong> Очищение, скрабирование, наложение успокаивающей маски и сыворотки, нанесение крема и SPF.<br><br><strong>Курс:</strong> 4-6 процедур с интервалом 7-10 дней. Минимальный восстановительный период. Исключить сауну, бассейн, скрабы и тональные средства на 3-5 дней, обязательно SPF 30+.' 
+      },
+      { 
+        title: 'Вакуумный лифтинг', 
+        price: 'от 2 200 ₽', 
+        img: 'images/tech/vacuum.jpg',
+        desc: 'Вакуумный лифтинг — комплексная процедура, сочетающая вакуумный массаж и радиочастотную подтяжку кожи. Улучшает кровообращение и лимфоток, выводит токсины, стимулирует выработку коллагена и эластина, повышает упругость.<br><br><strong>Эффективен для:</strong> потери упругости кожи; целлюлита; дряблости кожи тела; коррекции возрастных изменений; улучшения текстуры после беременности или снижения веса.<br><br><strong>Результаты:</strong> повышение тургора и упругости, разглаживание морщин, уменьшение подкожно-жирового слоя, уменьшение объёмов тела.<br><br><strong>Курс:</strong> от 10 сеансов с интервалом 1-2 раза в неделю. Эффект сохраняется от 6 до 12 месяцев.' 
+      },
+      { 
+        title: 'Био-синтез молодости', 
+        price: 'от 2 000 ₽', 
+        img: 'images/tech/biosynthesis.jpg',
+        desc: 'Био-синтез молодости (радиочастотный лифтинг) — процедура, основанная на воздействии радиочастотной энергии на глубокие слои кожи. Нагрев дермы до 40-45°C запускает синтез нового коллагена и эластина. Волокна сжимаются, давая мгновенный лифтинг-эффект, который нарастает в течение нескольких месяцев.<br><br><strong>Подходит для коррекции:</strong> возрастных изменений, снижения упругости, птоза; морщин и складок (носогубные, брыли); коррекции овала лица (второй подбородок); неровного рельефа и текстуры; отёчности; подготовки к хирургическим вмешательствам и реабилитации после них; проблемных зон тела (бёдра, ягодицы, живот).<br><br><strong>Курс:</strong> в среднем 10 сеансов 1-2 раза в неделю. Длительность 30-60 мин.' 
+      },
+      { 
+        title: 'Акустический детокс', 
+        price: 'от 2 000 ₽', 
+        img: 'images/tech/detox.jpg',
+        desc: 'Акустический детокс — неинвазивная процедура для уменьшения жировых отложений и коррекции фигуры. Основана на ультразвуковых волнах, которые создают пузырьки в жировой ткани. При разрушении выделяется энергия, разрывающая мембраны жировых клеток, содержимое выводится из организма. Ультразвук не затрагивает кожу и мышцы.<br><br><strong>Показания:</strong> локальные избыточные жировые складки (живот, бёдра, ягодицы, бока); последствия после хирургической липосакции или липолитиков; любая стадия целлюлита.<br><br><strong>Рекомендации:</strong> выпить много воды, избегать физических нагрузок 24 часа, соблюдать диету. За час до и час после — не есть.<br><br><strong>Курс:</strong> 10 сеансов на зону. Повторный курс через 6 месяцев. После процедуры желательно сделать лимфодренажный массаж.' 
+      },
+      { 
+        title: 'Био-импульсный лифтинг', 
+        price: 'от 2 500 ₽', 
+        img: 'images/tech/impulse.jpg',
+        desc: 'Программа ухода «Био-импульсный лифтинг» — процедура, использующая слабые импульсные токи для омоложения, улучшения лимфодренажа и стимуляции мышечного тонуса. Микротоки улучшают микроциркуляцию, активируют выработку коллагена и эластина, повышают тонус мышц, уменьшают отёчность.<br><br><strong>Применяется при:</strong> возрастных изменениях (включая фотостарение); мимических морщинах; тусклом цвете лица; рубцах после акне; расширенных порах; обезвоженной или чувствительной коже; куперозе/розацеа; в период восстановления после агрессивных процедур.<br><br><strong>Курс:</strong> 10-12 процедур с периодичностью 1-3 раза в неделю. Длительность сеанса 60 минут.' 
+      },
+      { 
+        title: 'Био-фракционное моделирование', 
+        price: 'от 7 000 ₽', 
+        img: 'images/tech/fractional.jpg',
+        desc: 'Био-фракционное моделирование — неинвазивная методика, при которой активные вещества вводятся в эпидермис с помощью дермапена и стерильных катриджей. Механический эффект запускает регенерацию и выработку коллагена. Транспортный эффект доставляет сыворотки (гиалуроновая кислота, пептиды, витамины) в дерму. Процедура практически безболезненна и не оставляет синяков.<br><br><strong>Показана при:</strong> сухости, шелушении, стянутости; потере упругости; морщинах (включая «гусиные лапки»); тусклом цвете, неровном тоне; расширенных порах и жирном блеске; куперозе, чувствительности; акне, постакне, рубцах; пигментных пятнах; целлюлите и растяжках.<br><br><strong>Курс:</strong> 4-10 сеансов с интервалами 7-14 дней. Длительность 40-90 минут.' 
+      },
+      { 
+        title: 'Ультразвуковая чистка', 
+        price: 'от 2 500 ₽', 
+        img: 'images/tech/ultrasound.jpg',
+        desc: 'Программа ухода с Ультразвуковой чисткой лица — процедура, направленная на очищение верхнего слоя кожи от ороговевших клеток и излишков сала с помощью высокочастотных ультразвуковых волн. Проводится с помощью ультразвукового скрабера.<br><br><strong>Особенности:</strong> Механическое воздействие (мягкое выравнивание), термическое действие (лёгкое повышение температуры), физико-химический эффект (глубокое проникновение гелей), стимуляция обменных процессов, атравматичность.<br><br><strong>Показания:</strong> комедоны, расширенные поры, тусклый неровный цвет, угревая болезнь, повышенное выделение кожного сала, гиперкератоз.<br><br><strong>Этапы:</strong> Подготовка (очищение, тоник), гидрирование, чистка, нанесение успокаивающей маски, сыворотки, крема и SPF.<br><br><strong>Длительность:</strong> ~60 мин. После — 5-7 дней мягкий уход, SPF 30-50, без бань и скрабов.' 
+      }
+    ];
+
+    // 3. Уходовые программы (ОБНОВЛЕНО ИЗ ДОКУМЕНТА)
+    const careServices = [
+      { 
+        title: 'Кислородный импульс', 
+        price: 'от 3 100 ₽', 
+        img: 'images/care/oxygen.jpg', 
+        desc: 'Программа ухода "Кислородный импульс" — это абсолютно безболезненная процедура, при которой на кожу наносится специальный гель с содержанием кислот, а сверху активируется маской, пропитанной щелочью. В результате происходит реакция нейтрализации с выделением углекислого газа (СО2). Запускается известный в физиологии «эффект Бора»: кожа «думает», что ей не хватает кислорода, и в ответ резко расширяет капилляры. Кровоток в зоне воздействия усиливается в разы! К клеткам устремляется свежая порция кислорода и питательных веществ, а токсины и продукты распада выводятся намного быстрее.<br><br><strong>Используется при работе с:</strong> морщинами (мимическими и возрастными), целлюлитом (локальных жировых отложений), растяжками, тёмными кругами и отёками под глазами, акне и постакне (рубцов после прыщей), применяется при куперозе и розацеи.<br><br><strong>Противопоказания:</strong> острые инфекционные заболевания; беременность, период лактации; онкологические процессы; тяжёлые формы сердечно-сосудистых заболеваний; тромбофлебит; индивидуальная непереносимость CO₂ или компонентов препарата; кожные заболевания в зоне воздействия (герпес, экзема и др.).<br><br><strong>Курс:</strong> от 10 процедур, обычно с интервалом 1 раз в неделю. Возможно применять как "процедуру на выход".<br><br><strong>После процедуры</strong> возможны временные побочные эффекты: покраснение, исчезающее через 15 минут. Это естественная реакция на расширение сосудов и активацию микроциркуляции.' 
+      },
+      
+      // Синхронизировано с Технологичной косметологией
+      { 
+        title: 'Био-импульсный лифтинг', 
+        price: 'от 2 500 ₽', 
+        img: 'images/tech/impulse.jpg',
+        desc: 'Программа ухода «Био-импульсный лифтинг» — процедура, использующая слабые импульсные токи для омоложения, улучшения лимфодренажа и стимуляции мышечного тонуса. Микротоки улучшают микроциркуляцию, активируют выработку коллагена и эластина, повышают тонус мышц, уменьшают отёчность.<br><br><strong>Применяется при:</strong> возрастных изменениях (включая фотостарение); мимических морщинах; тусклом цвете лица; рубцах после акне; расширенных порах; обезвоженной или чувствительной коже; куперозе/розацеа; в период восстановления после агрессивных процедур.<br><br><strong>Курс:</strong> 10-12 процедур с периодичностью 1-3 раза в неделю. Длительность сеанса 60 минут.' 
+      },
+      
+      // Синхронизировано с Технологичной косметологией
+      { 
+        title: 'Био-фракционное моделирование', 
+        price: 'от 7 000 ₽', 
+        img: 'images/tech/fractional.jpg',
+        desc: 'Био-фракционное моделирование — неинвазивная методика, при которой активные вещества вводятся в эпидермис с помощью дермапена и стерильных катриджей. Механический эффект запускает регенерацию и выработку коллагена. Транспортный эффект доставляет сыворотки (гиалуроновая кислота, пептиды, витамины) в дерму. Процедура практически безболезненна и не оставляет синяков.<br><br><strong>Показана при:</strong> сухости, шелушении, стянутости; потере упругости; морщинах (включая «гусиные лапки»); тусклом цвете, неровном тоне; расширенных порах и жирном блеске; куперозе, чувствительности; акне, постакне, рубцах; пигментных пятнах; целлюлите и растяжках.<br><br><strong>Курс:</strong> 4-10 сеансов с интервалами 7-14 дней. Длительность 40-90 минут.' 
+      },
+
+      { 
+        title: 'Гипсовое моделирование', 
+        price: 'от 900 ₽', 
+        img: 'images/care/gypsum.jpg', 
+        desc: 'Гипсовое моделирование в косметологии — это процедура, при которой на кожу наносят гипсовый состав, который, застывая, создаёт эффект лифтинга, коррекции овала.<br><br><strong>Особенности:</strong> При застывании гипс сдавливает подлежащие ткани и устраняет застой жидкости, что устраняет отёчность. Механическое действие стимулирует повышение тонуса кожи и восстанавливает овал лица. Действие гипса усиливает проникающую способность сывороток, масок и других косметических средств, нанесённых под маску. При воздействии на кожу тела гипсовые бандажи позволяют получить эффект локального лифтинга, уменьшают отёчность в проблемных зонах.<br><br><strong>Показания:</strong> нарушения чёткости контуров лица, гравитационный птоз и сопутствующие изменения («второй подбородок», выраженность носогубных складок); пастозность и отёки тканей; дегидратация и шелушение; тусклый цвет лица, расширенные поры, стрессовая кожа.<br><br><strong>Противопоказания:</strong> травмы и повреждения кожи, ожоги, ссадины, царапины; акне в острой стадии, дерматиты, дерматозы; инфекционные заболевания, гипертоническая болезнь, новообразования; склонность к клаустрофобии.' 
+      },
+      
+      { 
+        title: 'Альгинатная маска', 
+        price: 'от 600 ₽', 
+        img: 'images/care/alginate.jpg', 
+        desc: 'Альгинатные маски для лица — профессиональное средство по уходу за кожей, изготовленное из бурых водорослей холодных морей. Относятся к пластифицирующим составам: в течение 5–7 минут застывают на лице, превращаясь в слепок. Маски подходят всем типам кожи, но особенно эффективны в борьбе с возрастными изменениями.<br><br>В сухом виде это порошок, который косметолог смешивает с водой или специальным активатором прямо перед нанесением. Масса быстро застывает, превращаясь в плотную, эластичную, резиноподобную пленку, которая повторяет все контуры лица (включая губы и ноздри, глаза).<br><br><strong>Главный секрет:</strong> маска создает мощный окклюзионный (парниковый) эффект. Она плотно прилегает к коже, не давая влаге испаряться, и буквально «проталкивает» активные компоненты сывороток и ампул, нанесенных под маску, в самые глубокие слои кожи.<br><br><strong>Что дает эта процедура?</strong><br>• Мгновенный лифтинг: за счет давления застывающей маски и дренажного эффекта контуры лица становятся четче, уходят отеки.<br>• Глубокое увлажнение: альгинат удерживает влагу в 10 раз больше собственного веса, делая кожу напитанной и упругой.<br>• Успокаивающий эффект: маска приятно холодит, снимает покраснения, раздражения и чувство жжения.<br>• Сужение пор и матирование: отлично регулирует работу сальных желез.<br><br><strong>Противопоказания:</strong> Индивидуальная непереносимость компонентов (аллергия на морепродукты/водоросли), открытые ранки или активная стадия герпеса в зоне нанесения, онкологические заболевания.' 
+      },
+      
+      { 
+        title: 'Программа "Куколка"', 
+        price: 'от 2 500 ₽', 
+        img: 'images/care/doll.jpg', 
+        desc: 'Программа «Куколка» — процедура в косметологии для лица, сочетающая ультразвуковое воздействие с применением питательных капсул/масок и сывороток. Направлена на комплексное решение: глубокое очищение, интенсивное увлажнение, осветление и омоложение кожи. Результат — эффект сияния и заметное улучшение текстуры кожи уже после первого сеанса. При курсовом применении (рекомендуется 5–10 процедур с интервалом 7 дней) эффект накапливается: выравнивается рельеф, уменьшается выраженность возрастных изменений.<br><br><strong>Этапы:</strong> Очищение кожи, нанесение капсул/сывороток/масок, проведение основного этапа (ультразвук по массажным линиям), завершающие этапы (очищение, успокаивающая маска, сыворотка, крем).<br><br><strong>Курс:</strong> от 4 процедур с интервалом в 1 неделю. Поддерживающая терапия — 1 сеанс в месяц.<br><br><strong>Противопоказания:</strong> острые воспалительные процессы на коже; химический пилинг или агрессивные процедуры в последние 2–4 недели; индивидуальная непереносимость компонентов; беременность и лактация; обширные раны; активная фаза герпеса.' 
+      },
+      
+      { 
+        title: 'Уход по типу кожи', 
+        price: 'от 3 200 ₽', 
+        img: 'images/care/skin-type.jpg', 
+        desc: 'В косметологии уход за кожей лица подбирается с учётом типа кожи. Выделяют нормальную, сухую, жирную и комбинированную кожу. Это базовая, но глубоко эффективная процедура, направленная на всестороннюю заботу о коже. Она сочетает в себе тщательную детоксикацию, мышечную релаксацию и интенсивное питание. Процедура подходит для большинства типов кожи (программа подбирается индивидуально под потребности: увлажнение, антивозрастной уход, борьба с жирностью или чувствительностью).<br><br><strong>Продолжительность:</strong> 60 минут.<br><br><strong>Этапы:</strong><br>1. Поверхностное очищение и демакияж.<br>2. Глубокое очищение (энзимный пилинг или ультразвуковая чистка).<br>3. Массаж лица (20 минут) — снятие гипертонуса, лимфодренаж.<br>4. Нанесение сыворотки (индивидуальный подбор).<br>5. Маска по типу кожи.<br>6. Завершающий уход (кремы).<br><br><strong>Результат:</strong> Глубокое увлажнение, свежий цвет лица, снижение отечности, ровный рельеф и суженные поры.<br><br><strong>Рекомендация:</strong> регулярность посещения — 1 раз в неделю.' 
+      },
+      
+      // Синхронизировано с Технологичной косметологией
+      { 
+        title: 'Шелковая кожа', 
+        price: 'от 3 000 ₽', 
+        img: 'images/tech/silk.jpg',
+        desc: 'Шелковая кожа (алмазный пилинг, микродермабразия) — процедура очищения кожи с использованием насадок с алмазным напылением. Цель — удалить омертвевшие клетки, улучшить текстуру и стимулировать обновление. Улучшается кровообращение, активируются фибробласты, стимулируется выработка коллагена и эластина.<br><br><strong>Показания:</strong> возрастные изменения и фотостарение; гиперпигментация и нарушения тона; проблемная кожа и постакне (комедоны, милиумы, расширенные поры, жирность); несовершенства рельефа (рубцы, шрамы, растяжки); тусклость и грубая текстура.<br><br><strong>Этапы:</strong> Очищение, скрабирование, наложение успокаивающей маски и сыворотки, нанесение крема и SPF.<br><br><strong>Курс:</strong> 4-6 процедур с интервалом 7-10 дней. Минимальный восстановительный период. Исключить сауну, бассейн, скрабы и тональные средства на 3-5 дней, обязательно SPF 30+.' 
+      },
+
+      { 
+        title: 'Атравматическая чистка лица', 
+        price: 'от 3 500 ₽', 
+        img: 'images/care/atraumatic.jpg', 
+        desc: 'Атравматическая чистка лица — это процедура в эстетической косметологии, направленная на очищение кожи без механического воздействия. Ультразвуковую чистку — ультразвуковые колебания проникают в верхние слои эпидермиса, удаляют загрязнения и излишки себума. Химические пилинги на основе мягких кислот — разрыхляют роговой слой, проникают в поры и растворяют сальные пробки и загрязнения. Энзимные и ферментные маски — помогают глубоко очищать поры и улучшать текстуру кожи. Процедура подходит для всех типов кожи, особенно для чувствительной, реактивной, склонной к акне или куперозу.<br><br><strong>Рекомендована при:</strong> комедоны (чёрные и белые точки); жирный блеск и избыточная работа сальных желёз; расширенные поры; умеренные высыпания, не сопровождающиеся острым воспалением; поверхностная пигментация; тусклый или неровный тон кожи; первые признаки фотостарения; мелкие морщины; поверхностные рубцы и следы постакне.<br><br><strong>Противопоказания:</strong> острые воспалительные процессы на коже; герпес в активной фазе; дерматиты и хронические кожные заболевания в стадии обострения; открытые раны, трещины, ссадины; келоидные рубцы в зоне воздействия; индивидуальная непереносимость компонентов используемых препаратов; период беременности и грудного вскармливания; онкологические заболевания.<br><br><strong>Продолжительность:</strong> от 60 до 90 минут.<br><br><strong>Рекомендации:</strong> Избегать прикосновений к лицу, не использовать агрессивные средства (скрабы, пилинги, спиртосодержащие тоники) в течение 2–3 дней. Поверхность кожи становится гладкой, поры визуально сужаются, снижается выраженность воспалений и мелких несовершенств.' 
+      },
+      
+      // Синхронизировано с Технологичной косметологией
+      { 
+        title: 'Комбинированная чистка лица', 
+        price: 'от 2 900 ₽', 
+        img: 'images/tech/combo.jpg',
+        desc: 'Программа ухода с комбинированной чисткой лица — процедура, которая сочетает механическое и аппаратное воздействие. Проблемные участки обрабатываются вручную, а оставшаяся часть лица — с помощью ультразвука. Процедура дополняется мягкими отшелушивающими средствами, лечебными масками, а при необходимости — массажем и тд.<br><br><strong>Рекомендована:</strong> чёрные точки, расширенные поры, сальные пробки; акне, комедоны, единичные воспалительные элементы; тусклый цвет лица; неровный рельеф, шелушения; постакне, пигментные пятна, следы от воспалений; повышенная жирность в Т-зоне, себорейный блеск; снижение упругости и тонуса кожи.<br><br><strong>Этапы:</strong> Подготовительный (очищение, отшелушивание, гидрирование). Ультразвуковая чистка. Ручное удаление глубоких загрязнений. Нанесение успокаивающей маски, сыворотки и крема.<br><br><strong>Длительность:</strong> ~90 мин. После процедуры 5-7 дней использовать мягкие средства, SPF 30-50, избегать декоративной косметики, скрабов и бань.' 
+      },
+
+      { 
+        title: 'Ручная чистка лица', 
+        price: 'от 2 700 ₽', 
+        img: 'images/care/manual.jpg', 
+        desc: 'Механическая (ручная) чистка лица - процедура в косметологии, направленная на очищение кожи от загрязнений, комедонов и излишков кожного жира. Проводится вручную или с использованием специальных инструментов (ложка Уно, петли, иглы Видаля).<br><br><strong>Показания:</strong> Засоренные поры и чёрные точки; Угревая сыпь и акне; Жирный блеск и жирный тип кожи; Расширенные поры; Тусклый цвет лица.<br><br><strong>Противопоказания:</strong> острые инфекционные заболевания; гнойничковые высыпания; кожные заболевания в стадии обострения; онкологические патологии; серьёзные соматические заболевания; склонность к келоидному рубцеванию; эпилепсия; аллергия на компоненты средств; недавние инъекционные процедуры (ботокс, филлеры, мезотерапия) — требуется перерыв не менее 10-14 дней.<br><br><strong>Этапы:</strong> Подготовительный этап (очищение, гидрирование), Чистка (ручная, инструменты), Заключительный этап (маски, сыворотки, крем).<br><br><strong>Частота:</strong> нормальный и комбинированный тип — 1 раз в 2-3 месяца; жирная кожа — раз в месяц; сухой и чувствительный эпидермис — 1 раз в 3-4 месяца.<br><br><strong>Рекомендации:</strong> не трогать лицо руками, исключить контакт с водой в первые 12 часов, не использовать декоративную косметику, отложить физические нагрузки, не посещать баню, сауну и бассейн. Время восстановления: от 3 до 5 дней.' 
+      },
+      
+      // Синхронизировано с Технологичной косметологией
+      { 
+        title: 'Ультразвуковая чистка', 
+        price: 'от 2 500 ₽', 
+        img: 'images/tech/ultrasound.jpg',
+        desc: 'Программа ухода с Ультразвуковой чисткой лица — процедура, направленная на очищение верхнего слоя кожи от ороговевших клеток и излишков сала с помощью высокочастотных ультразвуковых волн. Проводится с помощью ультразвукового скрабера.<br><br><strong>Особенности:</strong> Механическое воздействие (мягкое выравнивание), термическое действие (лёгкое повышение температуры), физико-химический эффект (глубокое проникновение гелей), стимуляция обменных процессов, атравматичность.<br><br><strong>Показания:</strong> комедоны, расширенные поры, тусклый неровный цвет, угревая болезнь, повышенное выделение кожного сала, гиперкератоз.<br><br><strong>Этапы:</strong> Подготовка (очищение, тоник), гидрирование, чистка, нанесение успокаивающей маски, сыворотки, крема и SPF.<br><br><strong>Длительность:</strong> ~60 мин. После — 5-7 дней мягкий уход, SPF 30-50, без бань и скрабов.' 
+      }
+    ];
+
+    // 4. Массажи
+    const massageServices = [
+      { 
+        title: 'Массаж по Жаке', 
+        price: 'от 1 500 ₽', 
+        img: 'images/massage/jacquet.jpg', 
+        desc: 'Массаж по Жаке (или щипковый массаж) — это интенсивная лечебная методика массажа лица, разработанная французским дерматологом Леонардом Жаке. Изначально она применялась для быстрого восстановления кожи после дерматологических заболеваний, а сегодня активно используется в эстетической косметологии для коррекции проблемной, жирной и возрастной кожи.<br><br><strong>Техника выполнения:</strong> Главная особенность — глубокие, ритмичные пощипывания кожи. Процедура выполняется по сухой, тщательно очищенной коже или с использованием небольшого количества талька. Интенсивные щипки чередуются с мягкими поглаживающими и разминающими движениями для снятия напряжения и улучшения лимфотока. Такая техника позволяет воздействовать на глубокие слои дермы и способствует механическому выдавливанию секрета из сальных желез, очищая поры от пробок.<br><br><strong>Показания:</strong> Чрезмерно активная работа сальных желез, жирная себорея; Угревая сыпь (акне), комедоны, черные точки и явления постакне; Отечность, пастозность и застойные явления в тканях лица; Неровный рельеф кожи, небольшие рубцы, шрамы и складки; Пигментные пятна и тусклый цвет лица; Снижение тонуса мышц и птоз (в качестве дополнительного лифтинг-эффекта).<br><br><strong>Эффект:</strong> Нормализация себорегуляции (жирный блеск уменьшается, поры сужаются). Улучшение микроциркуляции и лимфодренажа (уходит отечность, выравнивается цвет лица).<br><br><strong>Курс:</strong> 8–12 процедур с интервалом в 2–3 дня.' 
+      },
+      { 
+        title: 'Массаж «Блефаролифт»', 
+        price: 'от 3 000 ₽', 
+        img: 'images/massage/blepharolift.jpg', 
+        desc: 'Массаж «Блефаролифт» — это косметологическая процедура, направленная на работу с периорбитальной областью (вокруг глаз).<br><br><strong>Особенности:</strong> В основе процедуры лежат техники миофасциального массажа и акупрессуры, буккального массажа. Во время массажа воздействуют на нижние и верхние веки, брови, область скул. Процедура помогает избавиться от мимических морщин, устранить синеву под глазами, жировые грыжи нижнего века и складки в области скуловой кости.<br><br><strong>Противопоказания:</strong> острые воспаления и высыпания; выраженный купероз; герпес в стадии обострения; онкологические заболевания кожи; травмы и свежие швы; состояния после недавно проведенных процедур (ботокс, нитевой лифтинг и тд); тяжёлые хронические патологии в стадии обострения.<br><br><strong>Курс:</strong> 6–10 процедур с периодичностью 1 раз в неделю. Поддерживающий массаж — раз в 2–4 недели.' 
+      },
+      { 
+        title: 'Массаж Миофасциальный', 
+        price: 'от 4 000 ₽', 
+        img: 'images/massage/myofascial.jpg', 
+        desc: 'Миофасциальный массаж лица — это глубинная техника массажа, направленная на проработку мышц и фасций лица, шеи и зоны декольте, волосистой части головы. В отличие от классического массажа, он воздействует не только на поверхностные мышцы, но и на глубокие фасциальные структуры. Помогает снять напряжение, улучшить кровообращение и восстановить естественный тонус тканей.<br><br><strong>Ключевой принцип:</strong> лицо не существует отдельно от тела. Мышцы и фасции головы, лица, шеи и грудной клетки образуют единую непрерывную анатомическую цепь. Напряжение в грудных мышцах или укороченные фасции шеи «тянут» ткани лица вниз, формируя брыли и носогубные складки.<br><br><strong>Эффекты:</strong> Естественный лифтинг и коррекция овала; Разглаживание морщин; Здоровье ВНЧС (снятие спазма жевательных мышц); Снятие головных болей и мигреней; Устранение отечности; Улучшение качества кожи.<br><br><strong>Курс:</strong> 6–10 процедур с периодичностью 1 раз в неделю. Поддерживающий массаж — раз в 2–4 недели.' 
+      },
+      { 
+        title: 'Массаж Буккальный', 
+        price: 'от 3 000 ₽', 
+        img: 'images/massage/buccal.jpg', 
+        desc: 'Буккальный массаж — это один из видов ручного массажа лица, при котором специалист воздействует на мышечные волокна и кожу вручную через полость рта. Ещё такой массаж называют «защёчный» — его выполняют с внутренней стороны щёк. Смысл — интенсивная проработка мимических и жевательных мышц двусторонним захватом (с внутренней и внешней сторон). Это позволяет вернуть мышцам изначальную длину, тонус и эластичность.<br><br><strong>Эффекты:</strong> уходит спазм и напряжение мышц, мимика расслабляется; корректируется асимметрия лица; кожа становится более упругой и эластичной; уменьшается видимость мимических морщин и носогубных складок; улучшается кровообращение и цвет лица; овал лица становится более чётким; уменьшаются брыли и «второй» подбородок; поднимаются уголки губ; уходит отёчность.<br><br><strong>Курс:</strong> 10 процедур с периодичностью 1 раз в неделю. Поддерживающий — раз в 2–4 недели.' 
+      },
+      { 
+        title: 'Массаж Скульптурно-буккальный', 
+        price: 'от 3 600 ₽', 
+        img: 'images/massage/sculpt-buccal.jpg', 
+        desc: 'Скульптурно-буккальный массаж — разновидность скульптурного массажа, при которой воздействие на лицо проводится как снаружи, так и изнутри полости рта. Цель процедуры — подтяжка кожи лица без использования инъекций и аппаратных технологий. Массаж обеспечивает омолаживающий и общеукрепляющий эффект.<br><br><strong>Показания:</strong> отёчность лица; блёклый цвет кожи; тёмные круги и мешки под глазами; потеря эластичности и упругости кожи; ухудшение контуров лица, шеи и зоны декольте; неврологические патологии.<br><br><strong>Противопоказания:</strong> острые воспаления и высыпания; выраженный купероз; герпес в стадии обострения; онкологические заболевания кожи; травмы и свежие швы; состояния после недавно проведенных процедур (ботокс, нитевой лифтинг и тд); тяжёлые хронические патологии в стадии обострения.<br><br><strong>Курс:</strong> 10 процедур с периодичностью 1 раз в неделю. Поддерживающий — раз в 2–4 недели.' 
+      },
+      { 
+        title: 'Массаж Скульптурный', 
+        price: 'от 2 600 ₽', 
+        img: 'images/massage/sculptural.jpg', 
+        desc: 'Скульптурный массаж лица — это косметологическая методика коррекции возрастных изменений путём воздействия на мимические мышцы и кожу.<br><br><strong>Показания:</strong> брыли, мешки под глазами, носогубные складки, «гусиные лапки», «двойной» подбородок, отёчность, снижение эластичности и упругости кожи, изменение контуров лица, опущение уголков губ, ухудшение цвета лица, обвисшие щёки и иные проявления гравитационного птоза.<br><br><strong>Особенности:</strong> Во время процедуры не используются дополнительные инструменты, все манипуляции врач производит руками. Сначала кожа тщательно очищается, затем проводится массаж, после умывание, тонизирование и завершающие крема.<br><br><strong>Курс:</strong> 10 процедур 2 раза в неделю, поддерживающий курс — 1 раз в 1–2 недели.' 
+      },
+      { 
+        title: 'Массаж Кобидо', 
+        price: 'от 2 300 ₽', 
+        img: 'images/massage/kobido.jpg', 
+        desc: 'Массаж «Кобидо» — это японская техника массажа, направленная на омоложение лица. Массаж стимулирует выработку коллагена и эластина, делает кожные покровы более упругими, сокращает число морщин; подтягивает контуры лица; выводит токсины и уменьшает отёчность; улучшает микроциркуляцию, насыщая клетки кислородом; помогает укрепить лицевые мышцы, предотвращая их дряблость; снимает напряжение мышц лица, шеи и плеч; способствует глубокому расслаблению нервной системы.<br><br><strong>Противопоказания:</strong> острые воспаления и высыпания; выраженный купероз; герпес в стадии обострения; онкологические заболевания кожи; травмы и свежие швы; состояния после недавно проведенных процедур (ботокс, нитевой лифтинг и тд); тяжёлые хронические патологии в стадии обострения.<br><br><strong>Курс:</strong> 10 процедур с периодичностью 2 раза в неделю. Поддерживающий — раз в 2 недели. Длительность сеанса — 40 мин.' 
+      },
+      { 
+        title: 'Массаж Гуаша', 
+        price: 'от 2 300 ₽', 
+        img: 'images/massage/guasha.jpg', 
+        desc: 'Массаж Гуаша — это косметическая процедура, направленная на улучшение работы лимфатической системы, устранение застойных явлений и отёков.<br><br><strong>Показания:</strong> отёки и припухлости, особенно заметные утром, тусклый цвет лица, признаки старения кожи (морщины и потеря упругости), наличие «мешков» под глазами.<br><br><strong>Разновидности:</strong> Ручной — классический вариант, во время которого специалист ритмичными движениями проводит дренаж лимфатической системы. Гуаша — с использованием специального камня, который может воздействовать на ткани.<br><br><strong>Курс:</strong> 10 процедур с периодичностью 2 раза в неделю. Поддерживающий — раз в 2 недели.' 
+      },
+      { 
+        title: 'Массаж Классический', 
+        price: 'от 2 300 ₽', 
+        img: 'images/massage/classic.jpg', 
+        desc: 'Классический массаж лица от косметолога — это процедура, которая направлена на улучшение состояния кожи, повышение тонуса и замедление процессов старения. Во время сеанса косметолог оказывает комплексное воздействие на поверхностные и глубокие слои кожи, мышцы, кровеносные и лимфатические сосуды. Классический массаж включает несколько основных движений: поглаживания, разминания, растирания, вибрации.<br><br><strong>Показания:</strong> профилактика преждевременного старения кожи, а также проявления возрастных изменений. Обрабатываемые поверхности: декольте, шейно-воротниковая область, лицо, волосистая часть головы.<br><br><strong>Эффекты:</strong> улучшение микроциркуляции крови и лимфы; глубокая проработка и разогрев мышечных тканей; снятие мышечного напряжения; нормализация functioning сальных желёз; разглаживание морщин; формирование чёткого, подтянутого овала лица; устранение отёков и тёмных кругов под глазами; повышение эластических свойств эпидермиса.<br><br><strong>Курс:</strong> 10–15 сеансов 1–2 раза в неделю. Далее поддерживающие процедуры 1 раз в 1–2 недели.' 
+      }
+    ];
+
+    // ==== ЛОГИКА СТРАНИЦЫ ====
+    const urlParams = new URLSearchParams(window.location.search);
+    const type = urlParams.get('type');
+    const contentDiv = document.getElementById('pageContent');
+    const titleEl = document.getElementById('pageTitle');
+    const subtitleEl = document.getElementById('pageSubtitle');
+
+    // Элементы модального окна
+    const modalOverlay = document.getElementById('serviceModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalClose = document.getElementById('modalClose');
+
+    // Функция для создания HTML карточки
+    function createCard(service, index) {
+      let imgHtml = '';
+      if (service.img) {
+        imgHtml = `<img src="${service.img}" alt="${service.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" /><span style="display:none">✦</span>`;
+      } else {
+        imgHtml = `<span>✦</span>`;
+      }
+
+      return `
+        <div class="service-item" data-index="${index}">
+          <div class="service-item-img">
+            ${imgHtml}
+          </div>
+          <div class="service-item-body">
+            <h3>${service.title}</h3>
+            
+            <div class="service-desc">${service.desc}</div>
+            
+            <button class="service-desc-toggle" onclick="openModal(${index}, event)">
+              Читать полностью 
+              <svg class="chev-icon" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1.5l5 5 5-5"/></svg>
+            </button>
+            
+            <div class="service-item-footer">
+              <div class="service-price">${service.price}</div>
+              <a href="https://vk.me/cosme_anna" target="_blank" rel="noopener" class="btn-book">Записаться</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let currentServices = [];
+
+    function renderServices(servicesArray) {
+      currentServices = servicesArray;
+      let html = '<div class="services-list-grid">';
+      servicesArray.forEach((s, i) => html += createCard(s, i));
+      html += '</div>';
+      contentDiv.innerHTML = html;
+    }
+
+    // Открытие модального окна
+    window.openModal = function(index, event) {
+      if (event) event.stopPropagation();
+      
+      const service = currentServices[index];
+      if (!service) return;
+
+      modalTitle.textContent = service.title;
+      modalBody.innerHTML = service.desc;
+      modalPrice.textContent = service.price;
+      
+      modalOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      
+      // СБРОС ПРОКРУТКИ В НАЧАЛО
+      modalBody.scrollTop = 0;
+    };
+
+    // Закрытие модального окна
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Закрытие по кнопке-крестику
+    modalClose.addEventListener('click', closeModal);
+
+    // Закрытие по клику на темный фон (вне контента)
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        closeModal();
+      }
+    });
+
+    // Закрытие по клавише Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // ===== Кнопка «Наверх» =====
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Маршрутизация по параметрам
+    if (type === 'peeling') {
+      titleEl.textContent = 'Пилинги';
+      subtitleEl.textContent = 'Выберите подходящую процедуру для вашей кожи';
+      renderServices(peelingServices);
+    } 
+    else if (type === 'technology') {
+      titleEl.textContent = 'Технологичная косметология';
+      subtitleEl.textContent = 'Современные аппаратные методики для достижения видимого результата';
+      renderServices(technologyServices);
+    } 
+    else if (type === 'care') {
+      titleEl.textContent = 'Уходовые программы';
+      subtitleEl.textContent = 'Комплексный подход к питанию, увлажнению и восстановлению кожи';
+      renderServices(careServices);
+    } 
+    else if (type === 'massage') {
+      titleEl.textContent = 'Массажи';
+      subtitleEl.textContent = 'Расслабление, лимфодренаж и лифтинг-эффект';
+      renderServices(massageServices);
+    }
+    else if (type === 'synergy') {
+      titleEl.textContent = 'Программа Синергия';
+      subtitleEl.textContent = 'Когда процедуры становятся командой';
+      
+      contentDiv.innerHTML = `
+        <div class="fallback-content" style="text-align: left; max-width: 750px; padding: 50px 40px;">
+          
+          <div style="text-align: center; margin-bottom: 30px;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C12 2 14 7 19 12C14 17 12 22 12 22C12 22 10 17 5 12C10 7 12 2 12 2Z"></path>
+              <path d="M12 7C12 7 13 10 16 12C13 14 12 17 12 17C12 17 11 14 8 12C11 10 12 7 12 7Z" fill="var(--gold)" fill-opacity="0.3"></path>
+            </svg>
+          </div>
+
+          <h3 style="text-align: center; font-size: 1.6rem; margin-bottom: 24px; color: var(--text);">Философия синергии</h3>
+          
+          <p style="font-size: 1.05rem; margin-bottom: 24px; color: var(--text); font-weight: 500; text-align: center;">
+            Все люди индивидуальны! Идея комбинированного приема строится на принципе «открытой двери»: каждая последующая процедура использует состояние кожи, созданное предыдущей, чтобы проникнуть глубже и сработать точнее.
+          </p>
+
+          <div style="background: var(--cream); padding: 24px; border-radius: 16px; border-left: 3px solid var(--gold); margin-bottom: 30px;">
+            <h4 style="font-family: var(--font); font-size: 1.2rem; margin-bottom: 16px; color: var(--text);">Примеры синергетических связок за один прием:</h4>
+            
+            <div style="margin-bottom: 20px;">
+              <p style="font-weight: 600; color: var(--gold-deep); margin-bottom: 8px;">1. «Мгновенное сияние и детокс» (Работа с тусклым цветом лица и отеками)</p>
+              <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Связка:</strong> Энзимный пилинг + Ультразвуковая чистка + Микротоки + Альгинатная маска.</p>
+              <p style="font-size: 0.9rem; color: var(--text-soft);">Энзимы мягко растворяют мертвые клетки, «открывая» устья пор. Ультразвук без травматизма выбивает окислившийся себум. Теперь кожа идеально чистая и проницаемая. Микротоки проводят сыворотку в глубокие слои, при этом запуская лимфодренаж. А финальная альгинатная маска за счет эффекта «запечатывания» (окклюзии) вталкивает влагу еще глубже и усиливает лимфодренажный, увлажняющий эффекты.</p>
+              <p style="font-size: 0.9rem; font-weight: 600; color: var(--gold-deep); margin-top: 4px;">Результат: Лицо свежее, подтянутое, сияющее.</p>
+            </div>
+
+            <div>
+              <p style="font-weight: 600; color: var(--gold-deep); margin-bottom: 8px;">2. «Скульптурный рельеф» (Работа с мышечными зажимами и гравитационным птозом, отеками)</p>
+              <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Связка:</strong> Глубокий скульптурный массаж лица + уход + гипсовое моделирование.</p>
+              <p style="font-size: 0.9rem; color: var(--text-soft);">Массаж физически расслабляет спазмированные мышцы (например, в зоне жевательных мышц или хмурого взгляда) и разгоняет лимфу. Кожа становится горячей и восприимчивой. Уход на этом этапе ускоряет клеточный метаболизм и глубоко очищает и питает кожу, закрепляя эффект расслабления. Финальное гипсовое моделирование создает лимфодренажный эффект (убирая утреннюю пастозность) и тонизируя кожу.</p>
+              <p style="font-size: 0.9rem; font-weight: 600; color: var(--gold-deep); margin-top: 4px;">Результат: Четкий овал, отдохнувший взгляд, эффект «сна в вакууме».</p>
+            </div>
+          </div>
+
+          <div style="background: #fff; padding: 24px; border-radius: 16px; border: 1px solid rgba(201, 168, 106, 0.3); margin-bottom: 30px;">
+            <p style="font-weight: 600; color: var(--text); margin-bottom: 12px;">Золотые правила сочетания процедур в одном приеме</p>
+            <p style="font-size: 0.9rem; color: var(--text-soft); margin-bottom: 12px;">Чтобы «много» не превратилось в «плохо», косметолог должен соблюдать строгие правила комбинаторики!</p>
+            <p style="font-size: 0.9rem; color: var(--text-soft); margin-bottom: 12px;"><em>Главный миф, который разрушает качественную косметологию:</em> «Если я пришла на час, нужно использовать все аппараты и техники, чтобы оправдать время». Это путь к перегрузу кожи.</p>
+            <p style="font-size: 0.9rem; color: var(--text-soft);">На самом деле, высший пилотаж — это составление каскадного протокола, где несколько методов, выполненных за один прием, не просто суммируются, а умножают эффект друг друга.</p>
+          </div>
+
+          <p style="text-align: center; font-size: 1.1rem; color: var(--gold-deep); font-family: var(--font); font-style: italic; margin-bottom: 30px;">
+            Программы подбираются индивидуально после диагностики в кабинете!
+          </p>
+
+          <div style="text-align: center;">
+            <a href="https://vk.me/cosme_anna" target="_blank" rel="noopener" class="btn btn-gold">Записаться на диагностику</a>
+            <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-soft);">
+              Для записи напишите в сообщения или позвоните по номеру <a href="tel:+79206908664" style="color: var(--text); font-weight: 600;">+7 (920) 690-86-64</a>
+            </p>
+          </div>
+
+        </div>
+      `;
+    }
+    else if (type === 'certificate') {
+      titleEl.textContent = 'Подарочный сертификат';
+      subtitleEl.textContent = 'Идеальный подарок, который не пылится на полке';
+      
+      contentDiv.innerHTML = `
+        <div class="certificate-wrapper">
+          
+          <div class="certificate-text">
+            <div style="text-align: left; margin-bottom: 20px;">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+            </div>
+
+            <h3>Идеальный подарок найден</h3>
+            
+            <p style="font-size: 1.05rem; margin-bottom: 20px; color: var(--text); font-weight: 500;">
+              И это не свитер! Забудьте о мучительном выборе, панике в торговых центрах и подарках, которые пылятся на полке.
+            </p>
+            
+            <p style="margin-bottom: 20px;">
+              У меня Вы можете приобрести <strong>подарочные сертификаты на косметические услуги</strong> и на любую сумму!
+            </p>
+
+            <div style="background: var(--cream); padding: 20px; border-radius: 16px; border-left: 3px solid var(--gold); margin-bottom: 24px;">
+              <ul style="list-style: none; padding: 0; display: grid; gap: 12px;">
+                
+                <li style="display: flex; gap: 10px; align-items: flex-start;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                  <span style="font-size: 0.9rem;">Сертификат идеально подойдет всем — маме, коллеге, любимому человеку или другу.</span>
+                </li>
+
+                <li style="display: flex; gap: 10px; align-items: flex-start;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                  <span style="font-size: 0.9rem;"><strong>Минималистичный и современный</strong>, он выглядит как самостоятельный и очень достойный подарок.</span>
+                </li>
+
+                <li style="display: flex; gap: 10px; align-items: flex-start;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span style="font-size: 0.9rem;">Сертификат предоставляется в <strong>конверте из крафт-бумаги</strong>.</span>
+                </li>
+
+              </ul>
+            </div>
+
+            <p style="text-align: left; font-size: 1.1rem; color: var(--gold-deep); font-family: var(--font); font-style: italic; margin-bottom: 24px;">
+              Подарите впечатления, заботу о себе и драгоценное время!
+            </p>
+
+            <div style="text-align: left;">
+              <a href="https://vk.me/cosme_anna" target="_blank" rel="noopener" class="btn btn-gold">Связаться со мной</a>
+              <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-soft);">
+                Для покупки напишите в сообщения или позвоните по номеру <a href="tel:+79206908664" style="color: var(--text); font-weight: 600;">+7 (920) 690-86-64</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Фотография сертификата -->
+          <div class="certificate-photo-wrapper">
+            <img src="images/certificate-photo.jpg" alt="Подарочный сертификат Анны Васильевой" />
+          </div>
+
+        </div>
+      `;
+    }
+    else {
+      titleEl.textContent = 'Услуга';
+      subtitleEl.textContent = 'Подробнее о процедуре';
+      contentDiv.innerHTML = `
+        <div class="fallback-content">
+          <p>Извините, информация об этой услуге временно находится в разработке.</p>
+          <p>Вы можете уточнить все детали и записаться, написав мне в личные сообщения ВКонтакте.</p>
+          <a href="https://vk.me/cosme_anna" target="_blank" rel="noopener" class="btn btn-gold">Написать в ВК</a>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

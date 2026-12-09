@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мои работы — Анна Васильева</title>
+  <style>
+    /* Базовые стили */
+    :root {
+      --white: #ffffff; --cream: #faf8f4; --light-gray: #f2f1ee; --gray: #d9d6d0;
+      --text: #3a3733; --text-soft: #6f6a63; --gold: #c9a86a; --gold-deep: #b08d4f;
+      --gold-light: #e8d9b8; --shadow: 0 18px 50px rgba(160, 140, 100, 0.12);
+      --radius: 22px; --font: "Georgia", "Times New Roman", serif;
+      --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); color: var(--text); background: var(--white); line-height: 1.65; overflow-x: hidden; }
+    h1, h2, h3 { font-family: var(--font); font-weight: 400; letter-spacing: 0.2px; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1140px, 90%); margin: 0 auto; }
+
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    /* Шапка */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(201, 168, 106, 0.18); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 20px; }
+    
+    /* Обновленный логотип */
+    .logo { font-family: var(--font); font-size: 1.45rem; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+    .logo-mark { 
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold); 
+      display: grid; place-items: center; background: linear-gradient(135deg, #fff, var(--cream)); 
+      animation: floatSoft 6s ease-in-out infinite; flex-shrink: 0; overflow: hidden; 
+    }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .logo span { color: var(--gold-deep); }
+    
+    .nav-right { display: flex; align-items: center; gap: 32px; margin-left: auto; }
+    .nav-links { display: flex; gap: 28px; list-style: none; font-size: 0.92rem; color: var(--text-soft); align-items: center; }
+    .nav-links a { position: relative; padding-bottom: 4px; transition: color 0.3s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.35s ease; }
+    .nav-links a:hover { color: var(--gold-deep); }
+    .nav-links a:hover::after { width: 100%; }
+    
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { background: none; border: none; font-size: 0.92rem; color: var(--text-soft); cursor: pointer; font-family: var(--font-sans); display: flex; align-items: center; gap: 6px; }
+    .nav-dropdown-toggle:hover { color: var(--gold-deep); }
+    .nav-dropdown-toggle .chev { width: 10px; height: 10px; transition: transform 0.3s ease; }
+    .nav-dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: #fff; list-style: none; padding: 10px; border-radius: 16px; border: 1px solid rgba(201,168,106,0.3); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transition: all 0.3s ease; min-width: 160px; }
+    .nav-dropdown:hover .nav-dropdown-menu { opacity: 1; visibility: visible; top: calc(100% + 10px); }
+    .nav-dropdown-menu li a { display: block; padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; color: var(--text-soft); transition: background 0.3s ease, color 0.3s ease; }
+    .nav-dropdown-menu li a:hover { background: var(--cream); color: var(--gold-deep); }
+    
+    .nav-cta { padding: 11px 24px; border-radius: 40px; background: linear-gradient(120deg, var(--gold), var(--gold-deep)); color: #fff; font-size: 0.88rem; box-shadow: 0 8px 22px rgba(176, 141, 79, 0.28); transition: transform 0.3s ease; }
+    .nav-cta:hover { transform: translateY(-2px); }
+
+    /* Контент */
+    .page-hero { padding: 160px 0 60px; background: linear-gradient(180deg, #ffffff 0%, #fdfbf8 100%); text-align: center; }
+    .page-hero h1 { font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 16px; }
+    .page-hero p { color: var(--text-soft); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+
+    .works-section { padding: 60px 0 100px; background: linear-gradient(180deg, #f8f5ef 0%, #f0ebe1 100%); }
+    .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+    .work-card { 
+      background: #fff; 
+      border-radius: var(--radius); 
+      overflow: hidden; 
+      border: 1px solid rgba(201,168,106,0.2); 
+      box-shadow: var(--shadow); 
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .work-card:hover { 
+      transform: translateY(-6px); 
+      box-shadow: 0 24px 50px rgba(160,140,100,0.18); 
+    }
+
+    /* Контейнер для слайдера (вертикальный формат) */
+    .comparison-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      user-select: none;
+      background: var(--light-gray);
+    }
+
+    .slider-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .img-placeholder {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-size: 1.2rem;
+      color: var(--gold-deep);
+      background: linear-gradient(135deg, #fff, var(--cream));
+    }
+
+    .slider-after-wrap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      /* ИСПРАВЛЕНО: изначально открыта правая половина (как и при движении ползунка) */
+      clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+      z-index: 2;
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--gold);
+      z-index: 3;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    
+    .slider-handle::after {
+      content: "↔";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px; height: 44px;
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-deep);
+      font-size: 1.1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      pointer-events: auto;
+      cursor: ew-resize;
+    }
+
+    .slider-label {
+      position: absolute;
+      bottom: 16px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      z-index: 4;
+      pointer-events: none;
+      border: 1px solid rgba(201,168,106,0.3);
+    }
+    .label-before { left: 16px; }
+    .label-after { right: 16px; }
+
+    .work-info { padding: 24px; }
+    .work-info h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .work-info p { font-size: 0.88rem; color: var(--text-soft); }
+
+    footer { padding: 40px 0; background: #ded3bf; text-align: center; font-size: 0.85rem; color: var(--text-soft); }
+
+    .works-hint {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 980px) { 
+      .works-grid { grid-template-columns: repeat(2, 1fr); } 
+      .nav-links { display: none; } 
+    }
+    @media (max-width: 640px) { 
+      .works-grid { grid-template-columns: 1fr; } 
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><img src="images/logo.png" alt="Логотип" /></div>
+        Анна <span>Васильева</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Главная</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle">Ещё <svg class="chev" viewBox="0 0 12 8" fill="none" stroke="currentColor"><path d="M1 1.5l5 5 5-5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="promo.html">Акции</a></li>
+              <li><a href="works.html">Мои работы</a></li>
+              <li><a href="education.html">Обучение</a></li>
+            </ul>
+          </li>
+        </ul>
+        <a href="index.html#contacts" class="nav-cta">Бесплатная консультация</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Мои работы</h1>
+      <p>Результаты, которые говорят сами за себя. Естественность, здоровье кожи и индивидуальный подход к каждому клиенту.</p>
+    </div>
+  </section>
+
+  <section class="works-section">
+    <div class="container">
+      
+      <div class="works-hint">Потяните за ползунок, чтобы увидеть результат</div>
+
+      <div class="works-grid">
+        
+        <!-- Работа 1 -->
+        <div class="work-card">
+          <div class="comparison-slider" id="slider-1">
+            <div class="img-placeholder" style="z-index: 0;">До</div>
+            <img src="images/works/work1-before.jpg" alt="До" class="slider-img" style="z-index: 1;" onerror="this.style.display='none'">
+            
+            <div class="slider-after-wrap" id="after-1">
+              <div class="img-placeholder" style="background: var(--gold-light);">После</div>
+              <img src="images/works/work1-after.jpg" alt="После" class="slider-img" onerror="this.style.display='none'">
+            </div>
+            
+            <div class="slider-label label-before">До</div>
+            <div class="slider-label label-after">После</div>
+            <div class="slider-handle" id="handle-1"></div>
+          </div>
+         <!-- <div class="work-info">
+            <h3>Комбинированная чистка</h3>
+            <p>Глубокое очищение пор, снятие воспалений и выравнивание текстуры кожи.</p>
+          </div>-->
+        </div>
+
+        <!-- Работа 2 -->
+        <div class="work-card">
+          <div class="comparison-slider" id="slider-2">
+            <div class="img-placeholder" style="z-index: 0;">До</div>
+            <img src="images/works/work2-before.jpg" alt="До" class="slider-img" style="z-index: 1;" onerror="this.style.display='none'">
+            
+            <div class="slider-after-wrap" id="after-2">
+              <div class="img-placeholder" style="background: var(--gold-light);">После</div>
+              <img src="images/works/work2-after.jpg" alt="После" class="slider-img" onerror="this.style.display='none'">
+            </div>
+            
+            <div class="slider-label label-before">До</div>
+            <div class="slider-label label-after">После</div>
+            <div class="slider-handle" id="handle-2"></div>
+          </div>
+         <!--   <div class="work-info">
+          <h3>Пилинг «Apple Peel»</h3>
+            <p>Осветление пигментации, антиоксидантная защита и сияние кожи без реабилитации.</p>
+          </div> -->
+        </div>
+
+        <!-- Работа 3 -->
+        <div class="work-card">
+          <div class="comparison-slider" id="slider-3">
+            <div class="img-placeholder" style="z-index: 0;">До</div>
+            <img src="images/works/work3-before.jpg" alt="До" class="slider-img" style="z-index: 1;" onerror="this.style.display='none'">
+            
+            <div class="slider-after-wrap" id="after-3">
+              <div class="img-placeholder" style="background: var(--gold-light);">После</div>
+              <img src="images/works/work3-after.jpg" alt="После" class="slider-img" onerror="this.style.display='none'">
+            </div>
+            
+            <div class="slider-label label-before">До</div>
+            <div class="slider-label label-after">После</div>
+            <div class="slider-handle" id="handle-3"></div>
+          </div>
+        <!--    <div class="work-info">
+            <h3>Микротоки</h3>
+            <p>Снятие отёков, улучшение лимфодренажа и свежий, отдохнувший вид.</p>
+          </div>-->
+        </div>
+
+        <!-- Работа 4 -->
+        <div class="work-card">
+          <div class="comparison-slider" id="slider-4">
+            <div class="img-placeholder" style="z-index: 0;">До</div>
+            <img src="images/works/work4-before.jpg" alt="До" class="slider-img" style="z-index: 1;" onerror="this.style.display='none'">
+            
+            <div class="slider-after-wrap" id="after-4">
+              <div class="img-placeholder" style="background: var(--gold-light);">После</div>
+              <img src="images/works/work4-after.jpg" alt="После" class="slider-img" onerror="this.style.display='none'">
+            </div>
+            
+            <div class="slider-label label-before">До</div>
+            <div class="slider-label label-after">После</div>
+            <div class="slider-handle" id="handle-4"></div>
+          </div>
+         <!--   <div class="work-info">
+            <h3>Мужской уход</h3>
+            <p>Борьба с серым цветом лица, чёрными точками и следами усталости.</p>
+          </div>-->
+        </div>
+
+        <!--Работа 5-->
+     <div class="work-card">
+          <div class="comparison-slider" id="slider-5">
+            <div class="img-placeholder" style="z-index: 0;">До</div>
+            <img src="images/works/work5-before.jpg" alt="До" class="slider-img" style="z-index: 1;" onerror="this.style.display='none'">
+            
+            <div class="slider-after-wrap" id="after-5">
+              <div class="img-placeholder" style="background: var(--gold-light);">После</div>
+              <img src="images/works/work5-after.jpg" alt="После" class="slider-img" onerror="this.style.display='none'">
+            </div>
+            
+            <div class="slider-label label-before">До</div>
+            <div class="slider-label label-after">После</div>
+            <div class="slider-handle" id="handle-5"></div>
+          </div>
+      <!--    <div class="work-info">
+            <h3>Массаж лица</h3>
+            <p>Расслабление мышц, улучшение тонуса и естественный лифтинг-эффект.</p>
+          </div> 
+        </div> -->
+
+        <!-- Работа 6 -->
+        <!--<div class="work-card">
+          <div class="comparison-slider" id="slider-6">
+            <div class="img-placeholder" style="z-index: 0;">До</div>
+            <img src="images/works/work6-before.jpg" alt="До" class="slider-img" style="z-index: 1;" onerror="this.style.display='none'">
+            
+            <div class="slider-after-wrap" id="after-6">
+              <div class="img-placeholder" style="background: var(--gold-light);">После</div>
+              <img src="images/works/work6-after.jpg" alt="После" class="slider-img" onerror="this.style.display='none'">
+            </div>
+            
+            <div class="slider-label label-before">До</div>
+            <div class="slider-label label-after">После</div>
+            <div class="slider-handle" id="handle-6"></div>
+          </div>
+          <div class="work-info">
+            <h3>Уходовые процедуры</h3>
+            <p>Насыщение кожи витаминами, глубокое увлажнение и восстановление барьера.</p>
+          </div>
+        </div>
+-->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © Анна Васильева — Косметолог-эстетист · Тверь
+    </div>
+  </footer>
+
+  <script>
+    function initSlider(sliderId) {
+      const slider = document.getElementById(sliderId);
+      const handle = document.getElementById(sliderId.replace('slider-', 'handle-'));
+      const afterWrap = document.getElementById(sliderId.replace('slider-', 'after-'));
+      
+      let isDragging = false;
+
+      function updatePosition(clientX) {
+        const rect = slider.getBoundingClientRect();
+        let x = clientX - rect.left;
+        
+        if (x < 0) x = 0;
+        if (x > rect.width) x = rect.width;
+        
+        const percent = (x / rect.width) * 100;
+        
+        handle.style.left = percent + '%';
+        afterWrap.style.clipPath = `polygon(${percent}% 0, 100% 0, 100% 100%, ${percent}% 100%)`;
+      }
+
+      slider.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        updatePosition(e.clientX);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        updatePosition(e.clientX);
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      slider.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        updatePosition(e.touches[0].clientX);
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        updatePosition(e.touches[0].clientX);
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+    }
+
+    for (let i = 1; i <= 6; i++) {
+      initSlider('slider-' + i);
+    }
+  </script>
+</body>
+</html>

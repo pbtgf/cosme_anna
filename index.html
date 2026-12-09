@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анна Васильева — косметолог-эстетист в Твери</title>
+  <meta name="description" content="Косметолог-эстетист с медицинским образованием и 20-летним опытом в медицине. Уходы, пилинги, массажи, чистки, микротоки. Бесплатная консультация. Тверь, просп. Победы, 27А." />
+  
+  <!-- Фавикон -->
+  <link rel="icon" type="image/png" href="images/logo2.png" />
+  
+  <style>
+    /* ===== Базовые настройки ===== */
+    :root {
+      --white: #ffffff;
+      --cream: #faf8f4;
+      --light-gray: #f2f1ee;
+      --gray: #d9d6d0;
+      --text: #3a3733;
+      --text-soft: #6f6a63;
+      --gold: #c9a86a;
+      --gold-deep: #b08d4f;
+      --gold-light: #e8d9b8;
+      --shadow: 0 18px 50px rgba(160, 140, 100, 0.12);
+      --radius: 22px;
+      --font: "Georgia", "Times New Roman", serif;
+      --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif { font-family: var(--font); font-weight: 400; letter-spacing: 0.2px; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1140px, 90%); margin: 0 auto; }
+
+    /* ===== Анимации ===== */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+    @keyframes pulseGold { 0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 106, 0.35); } 50% { box-shadow: 0 0 0 14px rgba(201, 168, 106, 0); } }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* ===== Шапка ===== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201, 168, 106, 0.18);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    header.scrolled { background: rgba(255, 255, 255, 0.96); box-shadow: 0 6px 30px rgba(160, 140, 100, 0.1); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 20px; position: relative; }
+    .logo { font-family: var(--font); font-size: 1.45rem; letter-spacing: 1px; color: var(--text); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    
+    .logo-mark {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold);
+      display: grid; place-items: center; background: linear-gradient(135deg, #fff, var(--cream));
+      animation: floatSoft 6s ease-in-out infinite; flex-shrink: 0; overflow: hidden;
+    }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .logo span { color: var(--gold-deep); }
+
+    .nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 32px; margin-left: auto; }
+    .nav-links { display: flex; gap: 28px; list-style: none; font-size: 0.92rem; color: var(--text-soft); align-items: center; }
+    .nav-links > li > a { position: relative; padding-bottom: 4px; transition: color 0.3s ease; display: inline-block; }
+    .nav-links > li > a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.35s ease; }
+    .nav-links > li > a:hover { color: var(--gold-deep); }
+    .nav-links > li > a:hover::after { width: 100%; }
+
+    /* Выпадающее меню */
+    .nav-dropdown { position: relative; list-style: none; }
+    .nav-dropdown-toggle { 
+      display: inline-flex; align-items: center; gap: 6px; padding-bottom: 4px; 
+      position: relative; background: none; border: none; color: var(--text-soft); 
+      font-family: var(--font-sans); font-size: 0.92rem; cursor: pointer; 
+      transition: color 0.3s ease; 
+    }
+    .nav-dropdown-toggle::after { 
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; 
+      background: var(--gold); transition: width 0.35s ease; 
+    }
+    .nav-dropdown-toggle:hover, .nav-dropdown.open .nav-dropdown-toggle { color: var(--gold-deep); }
+    .nav-dropdown-toggle:hover::after, .nav-dropdown.open .nav-dropdown-toggle::after { width: 100%; }
+    .nav-dropdown-toggle .chev { width: 10px; height: 10px; transition: transform 0.35s ease; margin-top: 1px; }
+    .nav-dropdown.open .nav-dropdown-toggle .chev { transform: rotate(180deg); }
+    
+    /* Меню с прозрачным фоном */
+    .nav-dropdown-menu { 
+      position: absolute; 
+      top: calc(100% + 14px); 
+      left: 50%; 
+      transform: translateX(-50%) translateY(-8px); 
+      min-width: 200px; 
+      list-style: none; 
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(201, 168, 106, 0.4);
+      border-radius: 16px; 
+      padding: 10px; 
+      box-shadow: 0 22px 60px rgba(160, 140, 100, 0.25);
+      opacity: 0; 
+      visibility: hidden; 
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease; 
+      z-index: 120; 
+    }
+    .nav-dropdown-menu::before { 
+      content: ""; 
+      position: absolute; 
+      top: -7px; 
+      left: 50%; 
+      transform: translateX(-50%) rotate(45deg); 
+      width: 12px; 
+      height: 12px; 
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid rgba(201, 168, 106, 0.4); 
+      border-top: 1px solid rgba(201, 168, 106, 0.4); 
+    }
+    .nav-dropdown.open .nav-dropdown-menu { 
+      opacity: 1; 
+      visibility: visible; 
+      transform: translateX(-50%) translateY(0); 
+    }
+    .nav-dropdown-menu li { list-style: none; }
+    
+    /* Пункты меню: аккуратное подчеркивание */
+    .nav-dropdown-menu a { 
+      display: block; 
+      padding: 12px 18px; 
+      border-radius: 10px; 
+      font-size: 0.92rem; 
+      color: var(--text); 
+      letter-spacing: 0.2px; 
+      transition: background 0.3s ease, color 0.3s ease, padding-left 0.3s ease; 
+      white-space: nowrap; 
+      position: relative; /* Для псевдоэлемента подчеркивания */
+    }
+    
+    /* Анимированное подчеркивание */
+    .nav-dropdown-menu a::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      bottom: 8px;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.35s ease;
+    }
+    
+    .nav-dropdown-menu a:hover { 
+      background: linear-gradient(90deg, rgba(250, 246, 238, 0.9), rgba(244, 238, 226, 0.9));
+      color: var(--gold-deep); 
+      padding-left: 22px; 
+    }
+    
+    .nav-dropdown-menu a:hover::after {
+      width: calc(100% - 44px); /* Подчеркиваем текст с отступами */
+    }
+
+    .nav-cta { padding: 11px 24px; border-radius: 40px; background: linear-gradient(120deg, var(--gold), var(--gold-deep)); color: #fff; font-size: 0.88rem; letter-spacing: 0.4px; transition: transform 0.35s ease, box-shadow 0.35s ease; box-shadow: 0 8px 22px rgba(176, 141, 79, 0.28); white-space: nowrap; }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(176, 141, 79, 0.38); }
+
+    .burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+    .burger span { width: 24px; height: 1.6px; background: var(--text); transition: all 0.3s ease; }
+
+    /* ===== Герой ===== */
+    .hero { position: relative; padding: 170px 0 120px; background: radial-gradient(circle at 82% 18%, rgba(232, 217, 184, 0.5), transparent 42%), radial-gradient(circle at 8% 80%, rgba(242, 241, 238, 0.9), transparent 50%), linear-gradient(180deg, #ffffff 0%, #fdfbf8 60%, #f8f5ef 100%); overflow: hidden; }
+    .hero::before { content: ""; position: absolute; top: 90px; right: -80px; width: 380px; height: 380px; border-radius: 50%; border: 1px solid rgba(201, 168, 106, 0.25); animation: floatSoft 9s ease-in-out infinite; pointer-events: none; }
+    .hero::after { content: ""; position: absolute; bottom: -140px; left: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 217, 184, 0.35), transparent 70%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; letter-spacing: 2.4px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 22px; animation: fadeIn 1s ease both; }
+    .hero-eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+    .hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.7rem); line-height: 1.14; margin-bottom: 24px; animation: fadeUp 1s 0.1s ease both; }
+    .hero h1 em { font-style: italic; color: var(--gold-deep); background: linear-gradient(120deg, var(--gold-deep), var(--gold), var(--gold-deep)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 7s linear infinite; }
+    .hero p.lead { font-size: 1.06rem; color: var(--text-soft); max-width: 520px; margin-bottom: 34px; animation: fadeUp 1s 0.25s ease both; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; animation: fadeUp 1s 0.4s ease both; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 32px; border-radius: 40px; font-size: 0.95rem; letter-spacing: 0.3px; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; border: none; font-family: var(--font-sans); }
+    .btn-gold { background: linear-gradient(120deg, var(--gold), var(--gold-deep)); color: #fff; box-shadow: 0 12px 30px rgba(176, 141, 79, 0.3); animation: pulseGold 4.5s ease-in-out infinite; }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(176, 141, 79, 0.42); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--gray); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-deep); background: var(--cream); transform: translateY(-3px); }
+
+    .hero-stats { display: flex; gap: 36px; margin-top: 48px; animation: fadeUp 1s 0.55s ease both; flex-wrap: wrap; }
+    .hero-stat strong { display: block; font-family: var(--font); font-size: 1.9rem; color: var(--gold-deep); line-height: 1.1; }
+    .hero-stat span { font-size: 0.82rem; color: var(--text-soft); letter-spacing: 0.3px; }
+
+    .hero-visual { position: relative; display: flex; justify-content: center; animation: fadeIn 1.3s 0.3s ease both; }
+    .hero-card { position: relative; width: 100%; max-width: 380px; aspect-ratio: 4 / 5; border-radius: 220px 220px 30px 30px; background: linear-gradient(160deg, rgba(255,255,255,0.9), rgba(250,248,244,0.7)); border: 1px solid rgba(201, 168, 106, 0.45); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; overflow: hidden; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-card:hover { transform: translateY(-8px) rotate(-0.6deg); }
+    .hero-card-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; z-index: 0; transition: transform 0.8s ease; }
+    .hero-card:hover .hero-card-img { transform: scale(1.03); }
+    .hero-card::before { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 65%; background: linear-gradient(to top, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 40%, transparent 100%); z-index: 1; pointer-events: none; }
+    .hero-card::after { content: "✦"; position: absolute; top: 44px; right: 46px; font-size: 1.6rem; color: var(--gold); animation: floatSoft 5s ease-in-out infinite; z-index: 2; text-shadow: 0 2px 10px rgba(255,255,255,0.8); }
+    .hero-card-inner-border { position: absolute; inset: 18px; border: 1px solid rgba(201, 168, 106, 0.3); border-radius: 200px 200px 18px 18px; pointer-events: none; z-index: 2; }
+    .hero-card .hero-card-title { position: relative; z-index: 3; font-family: var(--font); font-size: 1.35rem; margin-bottom: 6px; color: var(--text); }
+    .hero-card .hero-card-sub { position: relative; z-index: 3; font-size: 0.85rem; color: var(--text-soft); letter-spacing: 0.4px; }
+
+    /* ===== Секции общие ===== */
+    section { padding: 96px 0; position: relative; }
+    .section-head { max-width: 640px; margin-bottom: 56px; }
+    .section-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.75rem; letter-spacing: 2.4px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 18px; }
+    .section-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    .section-head h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.2; margin-bottom: 18px; }
+    .section-head p { color: var(--text-soft); font-size: 1rem; }
+
+    /* ===== Обо мне ===== */
+    .about { background: linear-gradient(180deg, #f8f5ef 0%, #f5f1e9 50%, #f0ebe1 100%); }
+    .about-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 64px; align-items: start; }
+    .about-quote { position: relative; padding: 40px 36px; background: linear-gradient(165deg, #ffffff 0%, #fdfbf7 100%); border-radius: var(--radius); border: 1px solid rgba(201, 168, 106, 0.22); box-shadow: var(--shadow); transition: transform 0.5s ease, box-shadow 0.5s ease; }
+    .about-quote:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(160, 140, 100, 0.16); }
+    .about-quote::before { content: "“"; font-family: var(--font); font-size: 4.6rem; color: var(--gold-light); position: absolute; top: 8px; left: 24px; line-height: 1; }
+    .about-quote p { font-family: var(--font); font-size: 1.28rem; line-height: 1.55; color: var(--text); position: relative; z-index: 1; }
+    .about-quote p em { color: var(--gold-deep); font-style: italic; }
+    .about-quote footer { margin-top: 22px; font-size: 0.85rem; color: var(--text-soft); letter-spacing: 0.4px; }
+    .about-text p { color: var(--text-soft); margin-bottom: 18px; font-size: 0.98rem; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+
+    .principles { display: grid; gap: 14px; margin-top: 30px; }
+    .principle { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: linear-gradient(165deg, #ffffff 0%, #faf7f1 100%); border: 1px solid rgba(201, 168, 106, 0.16); transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+    .principle:hover { transform: translateX(6px); border-color: rgba(201, 168, 106, 0.5); box-shadow: 0 10px 26px rgba(160, 140, 100, 0.1); }
+    .principle-num { font-family: var(--font); font-size: 1rem; color: var(--gold-deep); min-width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(201, 168, 106, 0.4); display: grid; place-items: center; flex-shrink: 0; background: #fff; }
+    .principle p { font-size: 0.9rem; color: var(--text-soft); margin: 0; }
+    .principle p strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; font-size: 0.93rem; }
+
+    /* ===== Услуги ===== */
+    .services { background: linear-gradient(180deg, #f0ebe1 0%, #ede7db 100%); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .service-card {
+      display: flex; flex-direction: column;
+      position: relative; padding: 34px 28px; border-radius: var(--radius);
+      background: linear-gradient(170deg, #ffffff 0%, #fbf8f2 60%, #f6f1e7 100%);
+      border: 1px solid rgba(201, 168, 106, 0.2);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+      overflow: hidden; cursor: pointer; text-decoration: none; color: inherit;
+    }
+    .service-card::after { content: ""; position: absolute; top: -40px; right: -40px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 217, 184, 0.6), transparent 70%); transition: transform 0.6s ease; }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 22px 50px rgba(160, 140, 100, 0.16); border-color: rgba(201, 168, 106, 0.55); }
+    .service-card:hover::after { transform: scale(1.4); }
+    
+    /* Иконки услуг */
+    .service-icon { 
+      width: 48px; 
+      height: 48px; 
+      border-radius: 12px; 
+      display: grid; 
+      place-items: center; 
+      background: #fff; 
+      border: 1px solid rgba(201, 168, 106, 0.35); 
+      color: var(--gold-deep); 
+      margin-bottom: 20px; 
+      position: relative; 
+      z-index: 1; 
+      overflow: hidden;
+    }
+    .service-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+    
+    /* Стили для картинок-иконок */
+    .service-icon img.custom-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* Трюк: делаем картинку черной, а затем накладываем золотой цвет */
+      filter: brightness(0);
+      opacity: 0.9;
+    }
+    .service-card:hover .service-icon img.custom-icon {
+      /* При наведении делаем иконку чуть темнее/насыщеннее */
+      filter: brightness(0) sepia(1) saturate(10) hue-rotate(5deg) brightness(0.8);
+    }
+    
+    .service-card h3 { font-size: 1.12rem; margin-bottom: 8px; position: relative; z-index: 1; transition: color 0.3s ease; }
+    .service-card:hover h3 { color: var(--gold-deep); }
+    .service-card p { font-size: 0.88rem; color: var(--text-soft); position: relative; z-index: 1; margin-bottom: 20px; flex-grow: 1; }
+    .service-more { position: relative; z-index: 1; font-size: 0.85rem; color: var(--gold-deep); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; letter-spacing: 0.5px; transition: gap 0.3s ease; }
+    .service-card:hover .service-more { gap: 10px; }
+    
+    /* Блок с примечанием */
+    .services-note {
+      margin-top: 60px;
+      margin-bottom: 60px;
+      padding: 26px 32px;
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, #ffffff 0%, #f7f2e8 100%);
+      border-left: 3px solid var(--gold);
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 10px 30px rgba(160, 140, 100, 0.05);
+    }
+    .services-note strong { color: var(--text); font-family: var(--font); font-size: 1.05rem; }
+
+    /* ===== Подход ===== */
+    .approach { background: linear-gradient(180deg, #ede7db 0%, #e8e0d1 100%); }
+    .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .approach-card { padding: 34px 32px; background: linear-gradient(165deg, #ffffff 0%, #faf6ee 100%); border-radius: var(--radius); border: 1px solid rgba(201, 168, 106, 0.2); transition: transform 0.5s ease, box-shadow 0.5s ease; }
+    .approach-card:hover { transform: translateY(-6px); box-shadow: 0 20px 46px rgba(160, 140, 100, 0.13); }
+    .approach-card h3 { font-size: 1.2rem; margin-bottom: 14px; }
+    .approach-card p { font-size: 0.92rem; color: var(--text-soft); margin-bottom: 12px; }
+    .approach-card p:last-child { margin-bottom: 0; }
+    .approach-card .tag { display: inline-block; font-size: 0.72rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 12px; }
+
+    /* ===== Контакты ===== */
+    .contacts { background: linear-gradient(180deg, #e8e0d1 0%, #e4dbca 100%); }
+    .contacts-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: stretch; }
+    .contact-info { display: flex; flex-direction: column; gap: 18px; }
+    .contact-item { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: 16px; background: linear-gradient(165deg, #ffffff 0%, #faf6ee 100%); border: 1px solid rgba(201, 168, 106, 0.18); transition: transform 0.4s ease, border-color 0.4s ease; }
+    .contact-item:hover { transform: translateX(6px); border-color: rgba(201, 168, 106, 0.5); }
+    .contact-item .ci-icon { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid rgba(201, 168, 106, 0.4); display: grid; place-items: center; color: var(--gold-deep); flex-shrink: 0; font-size: 1rem; }
+    .contact-item .ci-label { font-size: 0.72rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 3px; }
+    .contact-item .ci-value { font-size: 0.98rem; color: var(--text); }
+    .contact-item .ci-value a:hover { color: var(--gold-deep); }
+
+    .contact-cta { position: relative; border-radius: var(--radius); padding: 44px 38px; background: radial-gradient(circle at 85% 15%, rgba(232, 217, 184, 0.65), transparent 55%), linear-gradient(160deg, #ffffff 0%, #f7f1e5 100%); border: 1px solid rgba(201, 168, 106, 0.3); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    .contact-cta::before { content: "✦"; position: absolute; top: 24px; right: 30px; color: var(--gold); font-size: 1.3rem; animation: floatSoft 6s ease-in-out infinite; }
+    .contact-cta h3 { font-size: 1.65rem; margin-bottom: 14px; line-height: 1.25; }
+    .contact-cta p { font-size: 0.94rem; color: var(--text-soft); margin-bottom: 26px; }
+    .contact-cta .btn { align-self: flex-start; }
+    .contact-cta .free-note { margin-top: 18px; font-size: 0.8rem; color: var(--gold-deep); letter-spacing: 0.4px; }
+
+    /* ===== Подвал ===== */
+    footer { padding: 44px 0 36px; background: linear-gradient(180deg, #e4dbca 0%, #ded3bf 100%); border-top: 1px solid rgba(201, 168, 106, 0.2); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; font-size: 0.84rem; color: var(--text-soft); }
+    .footer-inner .logo { font-size: 1.2rem; }
+    .footer-inner a:hover { color: var(--gold-deep); }
+    .footer-note { font-size: 0.78rem; color: #9a948b; margin-top: 10px; width: 100%; }
+
+    /* ===== Кнопка «наверх» ===== */
+    .to-top { position: fixed; right: 28px; bottom: 28px; z-index: 90; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(201, 168, 106, 0.5); background: linear-gradient(135deg, #ffffff 0%, #f7f1e5 100%); color: var(--gold-deep); display: grid; place-items: center; cursor: pointer; box-shadow: 0 12px 30px rgba(160, 140, 100, 0.2); opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.9); transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease, box-shadow 0.35s ease, background 0.35s ease; }
+    .to-top svg { width: 20px; height: 20px; transition: transform 0.35s ease; }
+    .to-top.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+    .to-top:hover { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%); color: #fff; box-shadow: 0 16px 36px rgba(176, 141, 79, 0.4); transform: translateY(-4px) scale(1.04); }
+    .to-top:hover svg { transform: translateY(-2px); }
+    .to-top:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+
+    /* ===== Адаптив ===== */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { order: -1; }
+      .hero-card { max-width: 320px; }
+      .about-grid { grid-template-columns: 1fr; gap: 38px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .contacts-grid { grid-template-columns: 1fr; gap: 32px; }
+      .approach-grid { grid-template-columns: 1fr; }
+      
+      .nav-right { display: contents; }
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .nav-cta { display: none; }
+      .nav.open .nav-links { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; background: rgba(255,255,255,0.98); padding: 22px 6%; gap: 14px; border-bottom: 1px solid rgba(201, 168, 106, 0.25); box-shadow: 0 20px 40px rgba(160, 140, 100, 0.12); animation: fadeIn 0.3s ease both; }
+      .nav.open .burger span:nth-child(1) { transform: translateY(6.6px) rotate(45deg); }
+      .nav.open .burger span:nth-child(2) { opacity: 0; }
+      .nav.open .burger span:nth-child(3) { transform: translateY(-6.6px) rotate(-45deg); }
+      .nav-dropdown { width: 100%; }
+      .nav-dropdown-toggle { width: 100%; justify-content: space-between; }
+      .nav-dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; border: none; background: transparent; padding: 0 0 0 14px; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; min-width: 0; }
+      .nav-dropdown-menu::before { display: none; }
+      .nav-dropdown.open .nav-dropdown-menu { transform: none; max-height: 220px; padding: 6px 0 0 14px; }
+      .nav-dropdown-menu a { padding: 9px 12px; white-space: normal; border: none; background: transparent; box-shadow: none; }
+      .nav-dropdown-menu a::after { display: none; } /* Убираем подчеркивание на мобильных */
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 70px 0; }
+      .hero { padding: 140px 0 90px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+      .hero-stat strong { font-size: 1.6rem; }
+      .about-quote { padding: 32px 26px; }
+      .contact-cta { padding: 34px 26px; }
+      .services-note { padding: 22px; margin-top: 40px; margin-bottom: 40px; }
+      .btn { padding: 13px 26px; font-size: 0.9rem; }
+      .to-top { right: 18px; bottom: 18px; width: 46px; height: 46px; }
+      .to-top svg { width: 18px; height: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .to-top { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header id="header">
+    <div class="container nav" id="nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <img src="images/logo.png" alt="Логотип" />
+        </div>
+        Анна <span>Васильева</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">Обо мне</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#approach">Подход</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+          <li class="nav-dropdown" id="navDropdown">
+            <button class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="dropdownMenu">
+              Ещё
+              <svg class="chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 1.5l5 5 5-5" />
+              </svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="dropdownMenu">
+              <li><a href="promo.html">Акции</a></li>
+              <li><a href="works.html">Мои работы</a></li>
+              <li><a href="education.html">Обучение</a></li>
+            </ul>
+          </li>
+        </ul>
+        <a href="#contacts" class="nav-cta">Бесплатная консультация</a>
+      </div>
+      <button class="burger" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Герой ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Косметолог-эстетист · Тверь</span>
+        <h1>Смотрю на кожу глазами медика — <em>работаю руками эстетиста</em></h1>
+        <p class="lead">
+          Меня зовут Анна. Более 20 лет в медицине, 3 года — в эстетической косметологии.
+          Не работаю по шаблону, не обещаю чудес и подбираю только то, что действительно нужно вашей коже.
+        </p>
+        <div class="hero-actions">
+          <a href="#contacts" class="btn btn-gold">Записаться на консультацию</a>
+          <a href="#services" class="btn btn-outline">Смотреть услуги</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>20+</strong>
+            <span>лет в медицине</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3</strong>
+            <span>года в косметологии</span>
+          </div>
+          <div class="hero-stat">
+            <strong>0 ₽</strong>
+            <span>первая консультация</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="images/me.jpg" alt="Анна Васильева - косметолог" class="hero-card-img" />
+          <div class="hero-card-inner-border"></div>
+          <div class="hero-card-title">Анна Васильева</div>
+          <div class="hero-card-sub">косметолог-эстетист по лицу и телу</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Обо мне ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Давайте познакомимся</span>
+        <h2>Путь, который начался не случайно</h2>
+        <p>Я пришла в косметологию не «из ниоткуда» — за плечами медицинское образование и годы работы на скорой.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-quote reveal">
+          <p>Скорая научила меня главному: <em>видеть человека целиком</em>, а не «симптом». И действовать — быстро, точно, без паники.</p>
+          <footer>— Анна Васильева</footer>
+        </div>
+
+        <div class="about-text reveal reveal-delay-1">
+          <p>
+            В 2006 году я окончила <strong>Тверской медицинский колледж</strong> по специальности «Лечебное дело».
+            Параллельно прошла курсы косметолога — мне всегда было интересно, как устроена кожа и как помочь ей выглядеть лучше.
+          </p>
+          <p>
+            Больше 20 лет я в медицине. Три года назад вернулась к тому, что когда-то отложила — к косметологии.
+            Это не «смена профессии», а её продолжение: кожа — это орган, и работать с ней нужно с пониманием анатомии и физиологии.
+          </p>
+
+          <div class="principles">
+            <div class="principle">
+              <span class="principle-num">01</span>
+              <p><strong>Без шаблонов</strong>Нет двух одинаковых кож. Программа подбирается индивидуально.</p>
+            </div>
+            <div class="principle">
+              <span class="principle-num">02</span>
+              <p><strong>Без навязывания</strong>Не назначаю процедуры, которые не нужны. Без «пакетов на всё».</p>
+            </div>
+            <div class="principle">
+              <span class="principle-num">03</span>
+              <p><strong>Без обещаний чудес</strong>Вижу не только эстетику, но и здоровье кожи.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Услуги ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Что я предлагаю</span>
+        <h2>Уход, в котором нет ничего лишнего</h2>
+        <p>Широкий спектр услуг эстетической косметологии по лицу и телу — по доступным ценам.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Услуга 1: Пилинги -->
+        <a href="service.html?type=peeling" class="service-card reveal">
+          <div class="service-icon">
+            <img src="images/peeling-icon.png" alt="Пилинги" class="custom-icon" />
+          </div>
+          <h3>Пилинги</h3>
+          <p>Работа с пигментацией, акне и признаками старения. В том числе мягкие двухфазные пилинги.</p>
+          <div class="service-more">Подробнее <span>→</span></div>
+        </a>
+        
+        <!-- Услуга 2: Технологичная косметология -->
+        <a href="service.html?type=technology" class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <img src="images/tech-icon.png" alt="Технологичная косметология" class="custom-icon" />
+          </div>
+          <h3>Технологичная косметология</h3>
+          <p>Современные аппаратные методики и протоколы для достижения видимого и стойкого результата.</p>
+          <div class="service-more">Подробнее <span>→</span></div>
+        </a>
+
+        <!-- Услуга 3: Массажи -->
+        <a href="service.html?type=massage" class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <img src="images/massage-icon.png" alt="Массажи" class="custom-icon" />
+          </div>
+          <h3>Массажи</h3>
+          <p>Лимфодренаж и расслабление — для тонуса, свежести и хорошего самочувствия.</p>
+          <div class="service-more">Подробнее <span>→</span></div>
+        </a>
+
+        <!-- Услуга 4: Уходовые программы -->
+        <a href="service.html?type=care" class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <img src="images/care-icon.png" alt="Уходовые программы" class="custom-icon" />
+          </div>
+          <h3>Уходовые программы</h3>
+          <p>Комплексный подход к питанию, увлажнению и восстановлению кожи с учётом ваших потребностей.</p>
+          <div class="service-more">Подробнее <span>→</span></div>
+        </a>
+        
+        <!-- Услуга 5: Программа Синергия -->
+        <a href="service.html?type=synergy" class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"/>
+              <path d="M18 18L19 20L21 21L19 22L18 24L17 22L15 21L17 20L18 18Z"/>
+            </svg>
+          </div>
+          <h3>Программа Синергия</h3>
+          <p>Философия синергии в одном приеме: когда процедуры становятся командой и умножают эффект друг друга.</p>
+          <div class="service-more">Подробнее <span>→</span></div>
+        </a>
+
+        <!-- Услуга 6: Подарочный сертификат -->
+        <a href="service.html?type=certificate" class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 12V22H4V12"/>
+              <path d="M22 7H2V12H22V7Z"/>
+              <path d="M12 22V7"/>
+              <path d="M12 7H7.5C6.11929 7 5 5.88071 5 4.5C5 3.11929 6.11929 2 7.5 2C11 2 12 7 12 7Z"/>
+              <path d="M12 7H16.5C17.8807 7 19 5.88071 19 4.5C19 3.11929 17.8807 2 16.5 2C13 2 12 7 12 7Z"/>
+            </svg>
+          </div>
+          <h3>Подарочный сертификат</h3>
+          <p>Лучший способ проявить заботу о близком человеке — подарить ему здоровье и красоту кожи.</p>
+          <div class="service-more">Подробнее <span>→</span></div>
+        </a>
+      </div>
+
+      <!-- Блок с примечанием -->
+      <div class="services-note reveal">
+        <div>
+          <strong>Только сертифицированные препараты и инструменты.</strong><br>
+          Всё, что используется в кабинете, проходит дезинфекцию и стерилизацию.
+        </div>
+        <a href="#contacts" class="btn btn-outline" style="flex-shrink:0;">Уточнить цены</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Подход ===== -->
+  <section class="approach" id="approach">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Как я работаю</span>
+        <h2>Бережно, честно и с пониманием дела</h2>
+        <p>Косметология для меня — продолжение медицины. А значит — внимание к деталям и ответственность за результат.</p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="approach-card reveal">
+          <span class="tag">Постоянное обучение</span>
+          <h3>Современные методики, а не «как 10 лет назад»</h3>
+          <p>Я регулярно повышаю квалификацию, чтобы применять актуальные техники и работать с кожей осознанно.</p>
+          <p>Это значит, что вы получаете не «процедуру из прайса», а продуманное решение для вашей кожи.</p>
+        </div>
+
+        <div class="approach-card reveal reveal-delay-1">
+          <span class="tag">Мужчинам тоже можно</span>
+          <h3>Кожа — тот же орган, что зубы или спина</h3>
+          <p>Мужчины приходят с отёками по утрам, тёмными кругами, серым цветом лица, чёрными точками и морщинами.</p>
+          <p>Пришёл — 60 минут — вышел. Никто не заметил, что ты «что-то делал». Просто выглядишь отдохнувшим.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Контакты ===== -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Приходите знакомиться</span>
+        <h2>Первая консультация — бесплатно</h2>
+        <p>Посмотрим кожу, обсудим, что нужно именно вам. Без навязывания, без «пакетов на всё».</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="ci-icon">✆</div>
+            <div>
+              <div class="ci-label">Телефон / MAX / Telegram</div>
+              <div class="ci-value"><a href="tel:+79206908664">+7 (920) 690-86-64</a></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="ci-icon">⌖</div>
+            <div>
+              <div class="ci-label">Адрес</div>
+              <div class="ci-value">Тверь, просп. Победы, 27А</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="ci-icon">✉</div>
+            <div>
+              <div class="ci-label">Запись и вопросы</div>
+              <div class="ci-value">Напишите в личные сообщения ВКонтакте — <a href="https://vk.ru/cosme_anna" target="_blank" rel="noopener">vk.ru/cosme_anna</a></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="ci-icon">◷</div>
+            <div>
+              <div class="ci-label">Приём</div>
+              <div class="ci-value">Только по предварительной записи</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cta reveal reveal-delay-1">
+          <h3>Хотите разобраться, что нужно именно вашей коже?</h3>
+          <p>Напишите мне — вместе посмотрим кожу и обсудим, с чего начать. Без обязательств и лишних процедур.</p>
+          <a href="https://vk.ru/cosme_anna" target="_blank" rel="noopener" class="btn btn-gold">Написать</a>
+          <div class="free-note">Первая консультация — бесплатно</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Подвал ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <img src="images/logo.png" alt="Логотип" />
+        </div>
+        Анна <span>Васильева</span>
+      </a>
+      <div>
+        <a href="tel:+79206908664">+7 (920) 690-86-64</a> · Тверь
+      </div>
+      <div class="footer-note">Косметолог-эстетист · Медицинское образование · Индивидуальный подход без навязывания</div>
+    </div>
+  </footer>
+
+  <!-- ===== Кнопка «наверх» ===== -->
+  <button class="to-top" id="toTop" aria-label="Вернуться наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    // Плавное появление при скролле
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+
+    // Тень шапки при скролле
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Выпадающее меню «Ещё»
+    const dropdown = document.getElementById('navDropdown');
+    const dropdownToggle = dropdown.querySelector('.nav-dropdown-toggle');
+
+    dropdownToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle('open');
+      dropdownToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+        dropdownToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.classList.remove('open');
+        dropdownToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.querySelectorAll('.nav-links a').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav').classList.remove('open');
+        dropdown.classList.remove('open');
+        dropdownToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Кнопка «наверх»
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
